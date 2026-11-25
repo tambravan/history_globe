@@ -1,0 +1,8 @@
+node_modules
+dist
+data/raw
+public/tiles/*.pmtiles
+server/cache.db*
+.env
+data/tmp
+*.tsbuildinfo

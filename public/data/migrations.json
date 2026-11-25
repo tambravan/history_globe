@@ -1,0 +1,2634 @@
+[
+  {
+    "id": "out-of-africa",
+    "name": "Dispersal of modern humans out of Africa (southern route)",
+    "kind": "migration",
+    "style": "route",
+    "fromYear": -70000,
+    "toYear": -48000,
+    "peoples": [
+      "Anatomically modern humans"
+    ],
+    "confidence": "debated",
+    "confidenceNote": "Timing and route are actively debated; dates of 70,000–50,000 years ago are commonly cited, with Sahul (Australia–New Guinea) reached by at least ~50,000 years ago.",
+    "wikipedia": "Recent African origin of modern humans",
+    "summary": "Genetic and archaeological evidence indicates that present-day non-Africans descend mainly from a single expansion of modern humans out of Africa, which spread along southern Asia and eventually reached Australia.",
+    "paths": [
+      [
+        [
+          38,
+          8,
+          -70000
+        ],
+        [
+          43.3,
+          12.6,
+          -68000
+        ],
+        [
+          50,
+          18,
+          -65000
+        ],
+        [
+          58,
+          23,
+          -62000
+        ],
+        [
+          72,
+          22,
+          -60000
+        ],
+        [
+          80,
+          15,
+          -58000
+        ],
+        [
+          98,
+          12,
+          -55000
+        ],
+        [
+          110,
+          -2,
+          -52000
+        ],
+        [
+          122,
+          -9,
+          -50000
+        ],
+        [
+          133,
+          -20,
+          -48000
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Recent African origin of modern humans (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Recent_African_origin_of_modern_humans"
+      },
+      {
+        "title": "Southern dispersal (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Southern_dispersal"
+      }
+    ]
+  },
+  {
+    "id": "humans-into-europe",
+    "name": "Early modern humans enter Europe",
+    "kind": "migration",
+    "style": "route",
+    "fromYear": -50000,
+    "toYear": -40000,
+    "peoples": [
+      "Cro-Magnon"
+    ],
+    "confidence": "moderate",
+    "confidenceNote": "Earliest dates vary by site and method; modern humans were widespread in Europe by ~43,000–40,000 years ago.",
+    "wikipedia": "Cro-Magnon",
+    "summary": "Modern humans spread from the Near East into Europe, overlapping with and eventually replacing Neanderthals.",
+    "paths": [
+      [
+        [
+          36,
+          32,
+          -50000
+        ],
+        [
+          33,
+          38.5,
+          -47000
+        ],
+        [
+          26,
+          41.5,
+          -46000
+        ],
+        [
+          22,
+          43.5,
+          -45000
+        ],
+        [
+          16,
+          48,
+          -43000
+        ],
+        [
+          8,
+          47,
+          -42000
+        ],
+        [
+          1,
+          44.5,
+          -41000
+        ],
+        [
+          -4,
+          40,
+          -40000
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Cro-Magnon (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Cro-Magnon"
+      }
+    ]
+  },
+  {
+    "id": "settlement-americas",
+    "name": "Settlement of the Americas",
+    "kind": "migration",
+    "style": "route",
+    "fromYear": -20000,
+    "toYear": -12500,
+    "peoples": [
+      "Paleo-Indians",
+      "Ancestral Native Americans"
+    ],
+    "confidence": "debated",
+    "confidenceNote": "Entry via Beringia is broadly accepted; the timing (pre-Clovis) and whether a Pacific coastal route preceded an interior ice-free corridor are debated. Monte Verde in Chile is dated to ~14,500 years ago.",
+    "wikipedia": "Peopling of the Americas",
+    "summary": "People from northeast Asia crossed Beringia and moved south through the Americas, reaching southern Chile by roughly 14,500 years ago.",
+    "paths": [
+      [
+        [
+          160,
+          64,
+          -20000
+        ],
+        [
+          -172,
+          65,
+          -18000
+        ],
+        [
+          -155,
+          62,
+          -15500
+        ],
+        [
+          -135,
+          56,
+          -14800
+        ],
+        [
+          -124,
+          45,
+          -14600
+        ],
+        [
+          -117,
+          32,
+          -14400
+        ],
+        [
+          -105,
+          20,
+          -14200
+        ],
+        [
+          -90,
+          14,
+          -14000
+        ],
+        [
+          -79,
+          7,
+          -13700
+        ],
+        [
+          -78,
+          0,
+          -13300
+        ],
+        [
+          -77,
+          -12,
+          -13000
+        ],
+        [
+          -72,
+          -30,
+          -12700
+        ],
+        [
+          -73.1,
+          -41.5,
+          -12500
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Peopling of the Americas (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Peopling_of_the_Americas"
+      },
+      {
+        "title": "Monte Verde (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Monte_Verde"
+      }
+    ]
+  },
+  {
+    "id": "indo-european-europe",
+    "name": "Steppe (Indo-European) migrations into Europe",
+    "kind": "migration",
+    "style": "route",
+    "fromYear": -3300,
+    "toYear": -2500,
+    "peoples": [
+      "Yamnaya culture",
+      "Corded Ware culture"
+    ],
+    "confidence": "moderate",
+    "confidenceNote": "Ancient-DNA studies support large-scale movement from the Pontic–Caspian steppe; its link to the spread of Indo-European languages (the Kurgan/steppe hypothesis) is the leading but not unanimous view.",
+    "wikipedia": "Indo-European migrations",
+    "summary": "Pastoralists of the Pontic–Caspian steppe expanded west into Europe around 3000 BCE, contributing substantial ancestry to Corded Ware populations.",
+    "paths": [
+      [
+        [
+          42,
+          48,
+          -3300
+        ],
+        [
+          35,
+          48,
+          -3100
+        ],
+        [
+          28,
+          48,
+          -3000
+        ],
+        [
+          22,
+          49.5,
+          -2900
+        ],
+        [
+          16,
+          51,
+          -2800
+        ],
+        [
+          10,
+          52,
+          -2600
+        ],
+        [
+          5,
+          52,
+          -2500
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Indo-European migrations (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Indo-European_migrations"
+      },
+      {
+        "title": "Yamnaya culture (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Yamnaya_culture"
+      },
+      {
+        "title": "Steppe theory (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Steppe_theory"
+      }
+    ]
+  },
+  {
+    "id": "indo-aryan",
+    "name": "Indo-Aryan migrations",
+    "kind": "migration",
+    "style": "route",
+    "fromYear": -2100,
+    "toYear": -1200,
+    "peoples": [
+      "Sintashta culture",
+      "Andronovo culture",
+      "Indo-Aryans"
+    ],
+    "confidence": "moderate",
+    "confidenceNote": "Supported by linguistic and genetic evidence as gradual movements rather than an invasion; details and timing are debated.",
+    "wikipedia": "Indo-Aryan migrations",
+    "summary": "Indo-Aryan speakers moved from the Central Asian steppe through Bactria into the northwest of the Indian subcontinent in the second millennium BCE.",
+    "paths": [
+      [
+        [
+          60,
+          52.5,
+          -2100
+        ],
+        [
+          68,
+          49,
+          -1900
+        ],
+        [
+          67,
+          42,
+          -1800
+        ],
+        [
+          67,
+          37,
+          -1700
+        ],
+        [
+          70,
+          34.5,
+          -1600
+        ],
+        [
+          73,
+          32,
+          -1500
+        ],
+        [
+          76,
+          30.5,
+          -1300
+        ],
+        [
+          78,
+          29,
+          -1200
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Indo-Aryan migrations (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Indo-Aryan_migrations"
+      },
+      {
+        "title": "Sintashta culture (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sintashta_culture"
+      }
+    ]
+  },
+  {
+    "id": "austronesian",
+    "name": "Austronesian expansion across the Pacific",
+    "kind": "migration",
+    "style": "route",
+    "fromYear": -3000,
+    "toYear": 1280,
+    "peoples": [
+      "Austronesian peoples",
+      "Lapita culture",
+      "Polynesians",
+      "Māori"
+    ],
+    "confidence": "strong",
+    "confidenceNote": "The out-of-Taiwan model is widely accepted. Settlement of East Polynesia, Hawaiʻi, Rapa Nui and Aotearoa New Zealand c. 1000–1300 CE rests on radiocarbon dating.",
+    "wikipedia": "Austronesian peoples",
+    "summary": "Seafarers from Taiwan spread through Island Southeast Asia and, via the Lapita culture, into the remote Pacific, ultimately settling the Polynesian triangle.",
+    "paths": [
+      [
+        [
+          121,
+          23.5,
+          -3000
+        ],
+        [
+          121,
+          16,
+          -2200
+        ],
+        [
+          123,
+          8,
+          -2000
+        ],
+        [
+          120,
+          -2,
+          -1500
+        ],
+        [
+          140,
+          -3,
+          -1400
+        ],
+        [
+          150.5,
+          -3.5,
+          -1300
+        ],
+        [
+          160,
+          -9,
+          -1100
+        ],
+        [
+          167,
+          -16,
+          -1000
+        ],
+        [
+          178,
+          -18,
+          -900
+        ],
+        [
+          -175,
+          -21,
+          -850
+        ],
+        [
+          -172,
+          -13.8,
+          -800
+        ],
+        [
+          -159.8,
+          -21.2,
+          900
+        ],
+        [
+          -149.5,
+          -17.5,
+          1000
+        ],
+        [
+          -139,
+          -9.5,
+          1100
+        ],
+        [
+          -109.3,
+          -27.1,
+          1200
+        ]
+      ],
+      [
+        [
+          -149.5,
+          -17.5,
+          1000
+        ],
+        [
+          -155.5,
+          19.6,
+          1100
+        ]
+      ],
+      [
+        [
+          -159.8,
+          -21.2,
+          1150
+        ],
+        [
+          174.8,
+          -41.3,
+          1280
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Austronesian peoples (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Austronesian_peoples"
+      },
+      {
+        "title": "Lapita culture (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Lapita_culture"
+      },
+      {
+        "title": "Polynesian navigation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Polynesian_navigation"
+      }
+    ]
+  },
+  {
+    "id": "bantu",
+    "name": "Bantu expansion",
+    "kind": "migration",
+    "style": "route",
+    "fromYear": -2000,
+    "toYear": 500,
+    "peoples": [
+      "Bantu peoples"
+    ],
+    "confidence": "moderate",
+    "confidenceNote": "Reconstructed mainly from linguistics, archaeology and genetics. The cited article places the expansion between roughly 4000 BCE and 500 CE; its start is commonly put at about 4,000 years ago, and the precise routes are debated.",
+    "wikipedia": "Bantu expansion",
+    "summary": "Bantu-speaking farmers spread from the Cameroon–Nigeria borderlands across most of central, eastern and southern Africa.",
+    "paths": [
+      [
+        [
+          10,
+          6,
+          -2000
+        ],
+        [
+          14,
+          2,
+          -1500
+        ],
+        [
+          18,
+          -1,
+          -1000
+        ],
+        [
+          24,
+          -3,
+          -700
+        ],
+        [
+          30,
+          -2,
+          -500
+        ],
+        [
+          35,
+          -4,
+          -200
+        ],
+        [
+          38.5,
+          -6,
+          0
+        ],
+        [
+          35,
+          -12,
+          200
+        ],
+        [
+          32,
+          -20,
+          300
+        ],
+        [
+          30.5,
+          -26,
+          400
+        ],
+        [
+          28,
+          -31,
+          500
+        ]
+      ],
+      [
+        [
+          18,
+          -1,
+          -1000
+        ],
+        [
+          15,
+          -5,
+          -800
+        ],
+        [
+          16,
+          -11,
+          -500
+        ],
+        [
+          18,
+          -17,
+          100
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Bantu expansion (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bantu_expansion"
+      }
+    ]
+  },
+  {
+    "id": "sea-peoples",
+    "name": "Sea Peoples raids",
+    "kind": "migration",
+    "style": "route",
+    "fromYear": -1200,
+    "toYear": -1175,
+    "peoples": [
+      "Sea Peoples"
+    ],
+    "confidence": "debated",
+    "confidenceNote": "Known mostly from Egyptian inscriptions (e.g., Medinet Habu, Year 8 of Ramesses III); their origins and role in the Late Bronze Age collapse are uncertain.",
+    "wikipedia": "Sea Peoples",
+    "summary": "Groups moving by land and sea attacked the coasts of the eastern Mediterranean and Egypt during the Late Bronze Age collapse; recent scholarship often views them as migrants or refugees rather than simply raiders.",
+    "paths": [
+      [
+        [
+          25,
+          38.5,
+          -1200
+        ],
+        [
+          28,
+          36.5,
+          -1195
+        ],
+        [
+          33,
+          35,
+          -1190
+        ],
+        [
+          35.8,
+          35.6,
+          -1185
+        ],
+        [
+          35,
+          32.5,
+          -1180
+        ],
+        [
+          31.5,
+          31.4,
+          -1177
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Sea Peoples (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sea_Peoples"
+      },
+      {
+        "title": "Late Bronze Age collapse (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Late_Bronze_Age_collapse"
+      }
+    ]
+  },
+  {
+    "id": "phoenician-colonization",
+    "name": "Phoenician colonization of the Mediterranean",
+    "kind": "migration",
+    "style": "route",
+    "fromYear": -1100,
+    "toYear": -654,
+    "peoples": [
+      "Phoenicians"
+    ],
+    "confidence": "moderate",
+    "confidenceNote": "Traditional foundation dates (e.g., Carthage 814 BCE) come from later classical writers; archaeology generally supports 9th–8th century BCE settlement in the west.",
+    "wikipedia": "Phoenicia",
+    "summary": "Phoenician city-states, led by Tyre, founded trading colonies across Cyprus, North Africa, Sicily, Sardinia and Iberia, and later Ibiza (traditionally 654 BCE).",
+    "paths": [
+      [
+        [
+          35.2,
+          33.27,
+          -1100
+        ],
+        [
+          33.6,
+          34.9,
+          -900
+        ],
+        [
+          25,
+          34,
+          -870
+        ],
+        [
+          14.4,
+          35.9,
+          -840
+        ],
+        [
+          10.3,
+          36.85,
+          -814
+        ],
+        [
+          8.5,
+          39,
+          -800
+        ],
+        [
+          -6.3,
+          36.5,
+          -750
+        ],
+        [
+          1.43,
+          38.91,
+          -654
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Phoenicia (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Phoenicia"
+      },
+      {
+        "title": "Carthage (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Carthage"
+      },
+      {
+        "title": "Ibiza (town) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Ibiza_(town)"
+      }
+    ]
+  },
+  {
+    "id": "greek-colonization",
+    "name": "Greek colonisation",
+    "kind": "migration",
+    "style": "flow",
+    "fromYear": -733,
+    "toYear": -500,
+    "peoples": [
+      "Ancient Greeks"
+    ],
+    "confidence": "strong",
+    "wikipedia": "Greek colonisation",
+    "summary": "Greek city-states founded colonies across the Mediterranean and Black Sea, including Syracuse, Massalia, Cyrene and Byzantium.",
+    "paths": [
+      [
+        [
+          22.9,
+          37.9,
+          -733
+        ],
+        [
+          15.3,
+          37.1,
+          -733
+        ]
+      ],
+      [
+        [
+          26.9,
+          38.6,
+          -600
+        ],
+        [
+          5.4,
+          43.3,
+          -600
+        ]
+      ],
+      [
+        [
+          25.4,
+          36.4,
+          -631
+        ],
+        [
+          21.9,
+          32.8,
+          -631
+        ]
+      ],
+      [
+        [
+          23.35,
+          38.0,
+          -667
+        ],
+        [
+          28.98,
+          41.01,
+          -667
+        ]
+      ],
+      [
+        [
+          27.3,
+          37.5,
+          -630
+        ],
+        [
+          31.9,
+          46.7,
+          -630
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Greek colonisation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Greek_colonisation"
+      }
+    ]
+  },
+  {
+    "id": "alexander",
+    "name": "Campaigns of Alexander the Great",
+    "kind": "conquest",
+    "style": "route",
+    "fromYear": -334,
+    "toYear": -323,
+    "peoples": [
+      "Macedonians",
+      "Ancient Greeks"
+    ],
+    "confidence": "strong",
+    "wikipedia": "Wars of Alexander the Great",
+    "summary": "Alexander III of Macedon conquered the Achaemenid Persian Empire and campaigned as far as the Indus before returning to Babylon, where he died in 323 BCE.",
+    "paths": [
+      [
+        [
+          22.5,
+          40.75,
+          -334
+        ],
+        [
+          27.3,
+          40.2,
+          -334
+        ],
+        [
+          36.2,
+          36.8,
+          -333
+        ],
+        [
+          35.2,
+          33.27,
+          -332
+        ],
+        [
+          31.25,
+          29.85,
+          -332
+        ],
+        [
+          25.5,
+          29.2,
+          -331
+        ],
+        [
+          43.5,
+          36.6,
+          -331
+        ],
+        [
+          44.4,
+          32.5,
+          -331
+        ],
+        [
+          52.9,
+          29.9,
+          -330
+        ],
+        [
+          62.2,
+          34.3,
+          -330
+        ],
+        [
+          66.9,
+          36.75,
+          -329
+        ],
+        [
+          67,
+          39.65,
+          -328
+        ],
+        [
+          70.5,
+          34.4,
+          -327
+        ],
+        [
+          73.5,
+          32.9,
+          -326
+        ],
+        [
+          68,
+          25,
+          -325
+        ],
+        [
+          60,
+          26,
+          -325
+        ],
+        [
+          52.9,
+          29.9,
+          -324
+        ],
+        [
+          44.4,
+          32.5,
+          -323
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Wars of Alexander the Great (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Wars_of_Alexander_the_Great"
+      }
+    ]
+  },
+  {
+    "id": "huns",
+    "name": "Hunnic movements into Europe",
+    "kind": "conquest",
+    "style": "route",
+    "fromYear": 370,
+    "toYear": 453,
+    "peoples": [
+      "Huns"
+    ],
+    "confidence": "moderate",
+    "confidenceNote": "The Huns' origins (including any link to the Xiongnu) are debated; their arrival north of the Black Sea c. 370 CE and Attila's campaigns are well attested.",
+    "wikipedia": "Huns",
+    "summary": "The Huns appeared north of the Black Sea around 370 CE, displacing Gothic and Alanic groups, and under Attila campaigned into Gaul (451) and Italy (452).",
+    "paths": [
+      [
+        [
+          50,
+          47,
+          370
+        ],
+        [
+          40,
+          47,
+          375
+        ],
+        [
+          33,
+          46.5,
+          376
+        ],
+        [
+          25,
+          45,
+          400
+        ],
+        [
+          19.5,
+          47,
+          420
+        ],
+        [
+          24,
+          43,
+          447
+        ],
+        [
+          19.5,
+          47,
+          450
+        ],
+        [
+          8,
+          49,
+          451
+        ],
+        [
+          4.4,
+          48.9,
+          451
+        ],
+        [
+          19.5,
+          47,
+          452
+        ],
+        [
+          11,
+          45.5,
+          452
+        ],
+        [
+          19.5,
+          47,
+          453
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Huns (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Huns"
+      },
+      {
+        "title": "Attila (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Attila"
+      }
+    ]
+  },
+  {
+    "id": "visigoths",
+    "name": "Migration of the Goths / Visigoths",
+    "kind": "migration",
+    "style": "route",
+    "fromYear": 150,
+    "toYear": 560,
+    "peoples": [
+      "Goths",
+      "Visigoths"
+    ],
+    "confidence": "moderate",
+    "confidenceNote": "The early Gothic migration from the Baltic is drawn largely from Jordanes and the archaeology of the Wielbark and Chernyakhov cultures; later movements are well documented.",
+    "wikipedia": "Visigoths",
+    "summary": "Goths moved from the Vistula region to the Black Sea; after 376 the Visigoths crossed into the Roman Empire, sacked Rome in 410, settled in Gaul and then Iberia, where Toledo became their capital in the mid-6th century.",
+    "paths": [
+      [
+        [
+          18.8,
+          53.5,
+          150
+        ],
+        [
+          26,
+          50,
+          200
+        ],
+        [
+          32,
+          47,
+          250
+        ],
+        [
+          28,
+          45.3,
+          376
+        ],
+        [
+          26.55,
+          41.68,
+          378
+        ],
+        [
+          22,
+          43,
+          395
+        ],
+        [
+          12.5,
+          41.9,
+          410
+        ],
+        [
+          1.44,
+          43.6,
+          418
+        ],
+        [
+          -1,
+          41.5,
+          470
+        ],
+        [
+          -4,
+          39.86,
+          560
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Visigoths (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Visigoths"
+      },
+      {
+        "title": "Goths (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Goths"
+      },
+      {
+        "title": "Sack of Rome (410) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410)"
+      },
+      {
+        "title": "Visigothic Kingdom (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Visigothic_Kingdom"
+      }
+    ]
+  },
+  {
+    "id": "vandals",
+    "name": "Migration of the Vandals",
+    "kind": "migration",
+    "style": "route",
+    "fromYear": 401,
+    "toYear": 439,
+    "peoples": [
+      "Vandals",
+      "Alans"
+    ],
+    "confidence": "strong",
+    "wikipedia": "Vandals",
+    "summary": "The Vandals moved west from Pannonia along the Danube, crossed the Rhine in 406, passed through Gaul to Hispania (409), crossed to North Africa (429), seized Hippo Regius (432) and took Carthage in 439.",
+    "paths": [
+      [
+        [
+          19,
+          47,
+          401
+        ],
+        [
+          8.3,
+          50,
+          406
+        ],
+        [
+          3,
+          48,
+          407
+        ],
+        [
+          0,
+          44,
+          408
+        ],
+        [
+          -4,
+          40,
+          409
+        ],
+        [
+          -5.6,
+          36,
+          429
+        ],
+        [
+          7.77,
+          36.9,
+          432
+        ],
+        [
+          10.3,
+          36.85,
+          439
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Vandals (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Vandals"
+      },
+      {
+        "title": "Crossing of the Rhine (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Crossing_of_the_Rhine"
+      }
+    ]
+  },
+  {
+    "id": "anglo-saxons",
+    "name": "Anglo-Saxon settlement of Britain",
+    "kind": "migration",
+    "style": "flow",
+    "fromYear": 420,
+    "toYear": 600,
+    "peoples": [
+      "Angles",
+      "Saxons",
+      "Jutes"
+    ],
+    "confidence": "moderate",
+    "confidenceNote": "The scale of migration versus cultural change among Britons is debated; ancient-DNA studies indicate substantial migration into eastern England.",
+    "wikipedia": "Anglo-Saxon settlement of Britain",
+    "summary": "Germanic-speaking peoples from the North Sea coast settled in lowland Britain after the end of Roman rule.",
+    "paths": [
+      [
+        [
+          9.5,
+          54.8,
+          420
+        ],
+        [
+          1.2,
+          52.6,
+          450
+        ]
+      ],
+      [
+        [
+          8,
+          53.3,
+          430
+        ],
+        [
+          0.7,
+          51.8,
+          450
+        ]
+      ],
+      [
+        [
+          9,
+          56,
+          430
+        ],
+        [
+          1,
+          51.2,
+          450
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Anglo-Saxon settlement of Britain (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Anglo-Saxon_settlement_of_Britain"
+      }
+    ]
+  },
+  {
+    "id": "slavs",
+    "name": "Early Slavic migrations",
+    "kind": "migration",
+    "style": "route",
+    "fromYear": 500,
+    "toYear": 700,
+    "peoples": [
+      "Early Slavs"
+    ],
+    "confidence": "debated",
+    "confidenceNote": "The Slavic homeland and the mechanism of expansion are debated; Slavs are attested by Byzantine sources from the 6th century.",
+    "wikipedia": "Early Slavs",
+    "summary": "Slavic-speaking groups expanded from eastern Central Europe in the 6th–7th centuries, reaching the Balkans, the Elbe and the Baltic.",
+    "paths": [
+      [
+        [
+          27,
+          51.5,
+          500
+        ],
+        [
+          26,
+          48,
+          530
+        ],
+        [
+          25,
+          45,
+          560
+        ],
+        [
+          21.5,
+          43,
+          600
+        ],
+        [
+          22,
+          39.5,
+          650
+        ]
+      ],
+      [
+        [
+          27,
+          51.5,
+          500
+        ],
+        [
+          20,
+          51.5,
+          560
+        ],
+        [
+          14,
+          52,
+          620
+        ],
+        [
+          11.5,
+          53,
+          700
+        ]
+      ],
+      [
+        [
+          27,
+          51.5,
+          500
+        ],
+        [
+          31,
+          55,
+          600
+        ],
+        [
+          33,
+          58,
+          700
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Early Slavs (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Early_Slavs"
+      },
+      {
+        "title": "Slavic migrations to the Balkans (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Slavic_migrations_to_the_Balkans"
+      }
+    ]
+  },
+  {
+    "id": "early-muslim-conquests",
+    "name": "Early Muslim conquests",
+    "kind": "conquest",
+    "style": "route",
+    "fromYear": 632,
+    "toYear": 732,
+    "peoples": [
+      "Arabs",
+      "Rashidun Caliphate",
+      "Umayyad Caliphate"
+    ],
+    "confidence": "strong",
+    "wikipedia": "Early Muslim conquests",
+    "summary": "Within a century of Muhammad's death, the Rashidun and Umayyad caliphates expanded from Arabia to Iberia and Central Asia.",
+    "paths": [
+      [
+        [
+          39.6,
+          24.47,
+          632
+        ],
+        [
+          36.3,
+          33.5,
+          634
+        ],
+        [
+          35.2,
+          31.78,
+          637
+        ],
+        [
+          31.25,
+          30.05,
+          640
+        ],
+        [
+          29.9,
+          31.2,
+          641
+        ],
+        [
+          13.2,
+          32.9,
+          647
+        ],
+        [
+          10.1,
+          35.68,
+          670
+        ],
+        [
+          -5.8,
+          35.77,
+          708
+        ],
+        [
+          -5.35,
+          36.14,
+          711
+        ],
+        [
+          -4,
+          39.86,
+          711
+        ],
+        [
+          -0.9,
+          41.65,
+          714
+        ],
+        [
+          2.9,
+          42.7,
+          720
+        ],
+        [
+          0.34,
+          46.58,
+          732
+        ]
+      ],
+      [
+        [
+          39.6,
+          24.47,
+          632
+        ],
+        [
+          44.6,
+          33.1,
+          637
+        ],
+        [
+          48.2,
+          34.4,
+          642
+        ],
+        [
+          61.8,
+          37.6,
+          651
+        ],
+        [
+          64.4,
+          39.77,
+          706
+        ],
+        [
+          67,
+          39.65,
+          712
+        ]
+      ],
+      [
+        [
+          61.8,
+          37.6,
+          651
+        ],
+        [
+          58,
+          29,
+          690
+        ],
+        [
+          66,
+          26,
+          711
+        ],
+        [
+          68.4,
+          25.4,
+          712
+        ],
+        [
+          71.5,
+          30.2,
+          713
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Early Muslim conquests (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Early_Muslim_conquests"
+      },
+      {
+        "title": "Muslim conquest of the Iberian Peninsula (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Muslim_conquest_of_the_Iberian_Peninsula"
+      }
+    ]
+  },
+  {
+    "id": "turkic",
+    "name": "Turkic migrations and the Seljuk advance",
+    "kind": "migration",
+    "style": "route",
+    "fromYear": 550,
+    "toYear": 1080,
+    "peoples": [
+      "Turkic peoples",
+      "Oghuz Turks",
+      "Seljuks"
+    ],
+    "confidence": "moderate",
+    "confidenceNote": "The general westward drift of Turkic peoples from the Mongolian plateau is well established; the path shown is schematic.",
+    "wikipedia": "Turkic migration",
+    "summary": "Turkic-speaking peoples spread west across the Eurasian steppe; the Oghuz-led Seljuks took Baghdad in 1055 and, after Manzikert (1071), founded the Sultanate of Rum in Anatolia, first centred on Nicaea.",
+    "paths": [
+      [
+        [
+          102,
+          47.5,
+          550
+        ],
+        [
+          88,
+          46,
+          600
+        ],
+        [
+          76,
+          43.5,
+          700
+        ],
+        [
+          66,
+          44,
+          950
+        ],
+        [
+          62,
+          39,
+          1030
+        ],
+        [
+          59.6,
+          36.3,
+          1037
+        ],
+        [
+          51.4,
+          35.7,
+          1043
+        ],
+        [
+          44.4,
+          33.3,
+          1055
+        ],
+        [
+          42.5,
+          39.15,
+          1071
+        ],
+        [
+          29.72,
+          40.43,
+          1077
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Turkic migration (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Turkic_migration"
+      },
+      {
+        "title": "Seljuk Empire (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Seljuk_Empire"
+      },
+      {
+        "title": "Battle of Manzikert (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Manzikert"
+      },
+      {
+        "title": "Sultanate of Rum (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sultanate_of_Rum"
+      }
+    ]
+  },
+  {
+    "id": "romani",
+    "name": "Migration of the Romani people",
+    "kind": "migration",
+    "style": "route",
+    "fromYear": 500,
+    "toYear": 1430,
+    "peoples": [
+      "Romani people"
+    ],
+    "confidence": "debated",
+    "confidenceNote": "Origins in northern India are well established, but timing is debated: the article on the Romani people dates the departure to around 1000 CE with arrival in Europe in the 13th–14th centuries, while the history article describes settlement in Persia from the 6th century and arrival in the southern Balkans from the mid-9th century. Arrivals in Germany (1416–17) and Paris (1427) are documented.",
+    "wikipedia": "Romani people",
+    "summary": "The ancestors of the Romani left northern India, passed through Persia, Armenia and the Byzantine world, and reached Western Europe in the early 15th century.",
+    "paths": [
+      [
+        [
+          74,
+          31,
+          500
+        ],
+        [
+          60,
+          33,
+          530
+        ],
+        [
+          52,
+          32.5,
+          560
+        ],
+        [
+          44.5,
+          40.2,
+          750
+        ],
+        [
+          33,
+          39,
+          850
+        ],
+        [
+          23.5,
+          42.5,
+          860
+        ],
+        [
+          19,
+          47.5,
+          1400
+        ],
+        [
+          13.5,
+          51.2,
+          1416
+        ],
+        [
+          2.35,
+          48.85,
+          1427
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Romani people (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Romani_people"
+      },
+      {
+        "title": "History of the Romani people (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/History_of_the_Romani_people"
+      },
+      {
+        "title": "Romani diaspora (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Romani_diaspora"
+      }
+    ]
+  },
+  {
+    "id": "vikings-west",
+    "name": "Norse expansion west (Britain, Iceland, Greenland, Vinland)",
+    "kind": "migration",
+    "style": "route",
+    "fromYear": 793,
+    "toYear": 1000,
+    "peoples": [
+      "Norsemen",
+      "Vikings"
+    ],
+    "confidence": "strong",
+    "wikipedia": "Viking expansion",
+    "summary": "Norse raiders and settlers spread from Scandinavia across the North Atlantic, settling Iceland (c. 874) and Greenland (c. 985) and reaching Newfoundland around 1000.",
+    "paths": [
+      [
+        [
+          5.3,
+          60.4,
+          793
+        ],
+        [
+          -1.8,
+          55.67,
+          793
+        ],
+        [
+          -3,
+          59,
+          800
+        ],
+        [
+          -6.26,
+          53.35,
+          841
+        ],
+        [
+          -7,
+          62,
+          850
+        ],
+        [
+          -21.9,
+          64.15,
+          874
+        ],
+        [
+          -45.5,
+          61.15,
+          985
+        ],
+        [
+          -55.53,
+          51.6,
+          1000
+        ]
+      ],
+      [
+        [
+          10,
+          56,
+          793
+        ],
+        [
+          1.5,
+          51.5,
+          850
+        ],
+        [
+          -1.1,
+          53.96,
+          866
+        ],
+        [
+          0.1,
+          49.5,
+          911
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Viking expansion (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Viking_expansion"
+      },
+      {
+        "title": "L'Anse aux Meadows (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/L%27Anse_aux_Meadows"
+      }
+    ]
+  },
+  {
+    "id": "varangians",
+    "name": "Varangians and the Rus'",
+    "kind": "migration",
+    "style": "route",
+    "fromYear": 750,
+    "toYear": 911,
+    "peoples": [
+      "Varangians",
+      "Rus' people"
+    ],
+    "confidence": "moderate",
+    "confidenceNote": "The role of Scandinavians in the formation of Kievan Rus' (the 'Normanist' question) has long been debated; the trade route itself is well attested.",
+    "wikipedia": "Varangians",
+    "summary": "Scandinavians travelled the river routes from the Baltic to the Black Sea, founding trading settlements and taking part in the formation of Kievan Rus'.",
+    "paths": [
+      [
+        [
+          18,
+          59.3,
+          750
+        ],
+        [
+          32.3,
+          60,
+          753
+        ],
+        [
+          31.27,
+          58.52,
+          862
+        ],
+        [
+          31,
+          54.8,
+          880
+        ],
+        [
+          30.52,
+          50.45,
+          882
+        ],
+        [
+          32.5,
+          46.5,
+          900
+        ],
+        [
+          28.98,
+          41.01,
+          907
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Varangians (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Varangians"
+      },
+      {
+        "title": "Route from the Varangians to the Greeks (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Route_from_the_Varangians_to_the_Greeks"
+      }
+    ]
+  },
+  {
+    "id": "magyars",
+    "name": "Hungarian conquest of the Carpathian Basin",
+    "kind": "migration",
+    "style": "route",
+    "fromYear": 830,
+    "toYear": 900,
+    "peoples": [
+      "Hungarians (Magyars)"
+    ],
+    "confidence": "moderate",
+    "wikipedia": "Hungarian conquest of the Carpathian Basin",
+    "summary": "Hungarian tribes moved from the steppe region of Etelköz into the Carpathian Basin around 895.",
+    "paths": [
+      [
+        [
+          42,
+          48,
+          830
+        ],
+        [
+          35,
+          47.5,
+          850
+        ],
+        [
+          30,
+          47.2,
+          870
+        ],
+        [
+          25,
+          48,
+          894
+        ],
+        [
+          22.5,
+          48.4,
+          895
+        ],
+        [
+          18,
+          47,
+          900
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Hungarian conquest of the Carpathian Basin (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hungarian_conquest_of_the_Carpathian_Basin"
+      }
+    ]
+  },
+  {
+    "id": "mongols",
+    "name": "Mongol conquests",
+    "kind": "conquest",
+    "style": "route",
+    "fromYear": 1206,
+    "toYear": 1279,
+    "peoples": [
+      "Mongols"
+    ],
+    "confidence": "strong",
+    "wikipedia": "Mongol conquests",
+    "summary": "From 1206, when Genghis Khan was proclaimed at the source of the Onon River, Mongol armies under him and his successors conquered much of Eurasia, from Korea and China to Persia and Eastern Europe.",
+    "paths": [
+      [
+        [
+          109,
+          48.5,
+          1206
+        ],
+        [
+          116.4,
+          39.9,
+          1215
+        ],
+        [
+          102.8,
+          47.2,
+          1218
+        ],
+        [
+          68.6,
+          42.8,
+          1219
+        ],
+        [
+          64.4,
+          39.77,
+          1220
+        ],
+        [
+          67,
+          39.65,
+          1220
+        ],
+        [
+          61.8,
+          37.6,
+          1221
+        ],
+        [
+          47,
+          40,
+          1222
+        ],
+        [
+          37.5,
+          47.5,
+          1223
+        ]
+      ],
+      [
+        [
+          102.8,
+          47.2,
+          1235
+        ],
+        [
+          49.1,
+          55.8,
+          1236
+        ],
+        [
+          39.7,
+          54.6,
+          1237
+        ],
+        [
+          30.52,
+          50.45,
+          1240
+        ],
+        [
+          16.2,
+          51.2,
+          1241
+        ],
+        [
+          20.9,
+          48,
+          1241
+        ],
+        [
+          19.04,
+          47.5,
+          1242
+        ]
+      ],
+      [
+        [
+          102.8,
+          47.2,
+          1253
+        ],
+        [
+          59.6,
+          36.3,
+          1256
+        ],
+        [
+          50.5,
+          36.4,
+          1256
+        ],
+        [
+          44.4,
+          33.3,
+          1258
+        ],
+        [
+          37.16,
+          36.2,
+          1260
+        ],
+        [
+          35.3,
+          32.55,
+          1260
+        ]
+      ],
+      [
+        [
+          116.4,
+          39.9,
+          1268
+        ],
+        [
+          112.1,
+          32,
+          1273
+        ],
+        [
+          120.15,
+          30.27,
+          1276
+        ],
+        [
+          113,
+          22,
+          1279
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Mongol conquests (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mongol_conquests"
+      },
+      {
+        "title": "Mongol invasion of Europe (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mongol_invasion_of_Europe"
+      },
+      {
+        "title": "Siege of Baghdad (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Siege_of_Baghdad"
+      }
+    ]
+  },
+  {
+    "id": "spanish-conquest",
+    "name": "Spanish conquest of the Aztec and Inca empires",
+    "kind": "conquest",
+    "style": "route",
+    "fromYear": 1492,
+    "toYear": 1533,
+    "peoples": [
+      "Spanish conquistadors"
+    ],
+    "confidence": "strong",
+    "wikipedia": "Spanish colonization of the Americas",
+    "summary": "After Columbus reached the Caribbean in 1492, Spanish expeditions conquered the Aztec capital Tenochtitlan (1521) and the Inca Empire (from 1532).",
+    "paths": [
+      [
+        [
+          -6.95,
+          37.2,
+          1492
+        ],
+        [
+          -74.5,
+          24,
+          1492
+        ],
+        [
+          -70,
+          19.5,
+          1493
+        ],
+        [
+          -79,
+          21.5,
+          1511
+        ],
+        [
+          -96.1,
+          19.2,
+          1519
+        ],
+        [
+          -99.13,
+          19.43,
+          1521
+        ]
+      ],
+      [
+        [
+          -79.5,
+          9,
+          1519
+        ],
+        [
+          -80.5,
+          -3.5,
+          1532
+        ],
+        [
+          -78.5,
+          -7.16,
+          1532
+        ],
+        [
+          -71.97,
+          -13.53,
+          1533
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Spanish colonization of the Americas (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Spanish_colonization_of_the_Americas"
+      },
+      {
+        "title": "Spanish conquest of the Aztec Empire (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire"
+      },
+      {
+        "title": "Spanish conquest of the Inca Empire (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Inca_Empire"
+      }
+    ]
+  },
+  {
+    "id": "atlantic-slave-trade",
+    "name": "Transatlantic slave trade",
+    "kind": "forced",
+    "style": "flow",
+    "fromYear": 1525,
+    "toYear": 1866,
+    "peoples": [
+      "Enslaved Africans"
+    ],
+    "confidence": "strong",
+    "confidenceNote": "The Trans-Atlantic Slave Trade Database documents about 12.5 million Africans embarked, of whom about 10.7 million survived the Middle Passage. The first slave ship from Africa to the Americas sailed from São Tomé to New Spain in 1525; the last documented voyages date to the 1860s. Arrows show principal regional flows, not individual voyages.",
+    "wikipedia": "Atlantic slave trade",
+    "summary": "European and American traders forcibly transported millions of enslaved Africans across the Atlantic, mainly to Brazil and the Caribbean.",
+    "paths": [
+      [
+        [
+          6.73,
+          0.33,
+          1525
+        ],
+        [
+          -96.13,
+          19.2,
+          1525
+        ]
+      ],
+      [
+        [
+          13.2,
+          -8.8,
+          1580
+        ],
+        [
+          -38.5,
+          -12.97,
+          1580
+        ]
+      ],
+      [
+        [
+          2.4,
+          6.35,
+          1600
+        ],
+        [
+          -38.5,
+          -12.97,
+          1600
+        ]
+      ],
+      [
+        [
+          -1,
+          5,
+          1650
+        ],
+        [
+          -76.8,
+          18,
+          1650
+        ]
+      ],
+      [
+        [
+          2.4,
+          6.35,
+          1650
+        ],
+        [
+          -61.5,
+          15.5,
+          1650
+        ]
+      ],
+      [
+        [
+          -16.5,
+          14.5,
+          1670
+        ],
+        [
+          -79.93,
+          32.78,
+          1700
+        ]
+      ],
+      [
+        [
+          6,
+          4.5,
+          1700
+        ],
+        [
+          -72.3,
+          18.5,
+          1700
+        ]
+      ],
+      [
+        [
+          13.2,
+          -8.8,
+          1700
+        ],
+        [
+          -43.2,
+          -22.9,
+          1700
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Atlantic slave trade (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Atlantic_slave_trade"
+      },
+      {
+        "title": "SlaveVoyages: Trans-Atlantic Slave Trade Database",
+        "url": "https://www.slavevoyages.org/"
+      },
+      {
+        "title": "Middle Passage (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Middle_Passage"
+      }
+    ]
+  },
+  {
+    "id": "indian-removal",
+    "name": "Indian removal and the Trail of Tears",
+    "kind": "forced",
+    "style": "flow",
+    "fromYear": 1830,
+    "toYear": 1850,
+    "peoples": [
+      "Cherokee",
+      "Muscogee (Creek)",
+      "Seminole",
+      "Chickasaw",
+      "Choctaw"
+    ],
+    "confidence": "strong",
+    "wikipedia": "Trail of Tears",
+    "summary": "Under the Indian Removal Act of 1830, the United States forcibly displaced tens of thousands of Native Americans from the Southeast to Indian Territory west of the Mississippi.",
+    "paths": [
+      [
+        [
+          -84.8,
+          34.6,
+          1838
+        ],
+        [
+          -94.97,
+          35.91,
+          1839
+        ]
+      ],
+      [
+        [
+          -89.5,
+          32.8,
+          1831
+        ],
+        [
+          -95.5,
+          34.5,
+          1833
+        ]
+      ],
+      [
+        [
+          -85.5,
+          32.6,
+          1836
+        ],
+        [
+          -95.4,
+          35.7,
+          1837
+        ]
+      ],
+      [
+        [
+          -88.7,
+          34.3,
+          1837
+        ],
+        [
+          -96.7,
+          34.3,
+          1838
+        ]
+      ],
+      [
+        [
+          -81.5,
+          28,
+          1835
+        ],
+        [
+          -96,
+          35.5,
+          1842
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Trail of Tears (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Trail_of_Tears"
+      },
+      {
+        "title": "Indian Removal Act (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Indian_Removal_Act"
+      }
+    ]
+  },
+  {
+    "id": "european-emigration",
+    "name": "Mass European emigration to the Americas",
+    "kind": "migration",
+    "style": "flow",
+    "fromYear": 1820,
+    "toYear": 1924,
+    "peoples": [
+      "Irish",
+      "Germans",
+      "Italians",
+      "Eastern European Jews",
+      "Scandinavians",
+      "Spaniards",
+      "Portuguese"
+    ],
+    "confidence": "strong",
+    "wikipedia": "European emigration",
+    "summary": "Tens of millions of Europeans emigrated to the Americas in the 19th and early 20th centuries, chiefly to the United States, Canada, Argentina and Brazil.",
+    "paths": [
+      [
+        [
+          -8.5,
+          51.9,
+          1845
+        ],
+        [
+          -74,
+          40.7,
+          1855
+        ]
+      ],
+      [
+        [
+          -3,
+          53.4,
+          1840
+        ],
+        [
+          -74,
+          40.7,
+          1890
+        ]
+      ],
+      [
+        [
+          9.99,
+          53.55,
+          1850
+        ],
+        [
+          -74,
+          40.7,
+          1890
+        ]
+      ],
+      [
+        [
+          14.25,
+          40.85,
+          1880
+        ],
+        [
+          -74,
+          40.7,
+          1914
+        ]
+      ],
+      [
+        [
+          8.93,
+          44.4,
+          1870
+        ],
+        [
+          -58.4,
+          -34.6,
+          1914
+        ]
+      ],
+      [
+        [
+          -8.6,
+          41.15,
+          1880
+        ],
+        [
+          -43.2,
+          -22.9,
+          1914
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "European emigration (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/European_emigration"
+      },
+      {
+        "title": "Great Famine (Ireland) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Great_Famine_(Ireland)"
+      },
+      {
+        "title": "Italian diaspora (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Italian_diaspora"
+      }
+    ]
+  },
+  {
+    "id": "great-migration",
+    "name": "Great Migration (African American)",
+    "kind": "migration",
+    "style": "flow",
+    "fromYear": 1910,
+    "toYear": 1970,
+    "peoples": [
+      "African Americans"
+    ],
+    "confidence": "strong",
+    "wikipedia": "Great Migration (African American)",
+    "summary": "About six million African Americans moved from the rural South to cities of the North, Midwest and West, escaping Jim Crow segregation and seeking work.",
+    "paths": [
+      [
+        [
+          -90.5,
+          33.5,
+          1916
+        ],
+        [
+          -87.63,
+          41.88,
+          1930
+        ]
+      ],
+      [
+        [
+          -86.8,
+          33.5,
+          1916
+        ],
+        [
+          -83.05,
+          42.33,
+          1930
+        ]
+      ],
+      [
+        [
+          -81,
+          33.5,
+          1916
+        ],
+        [
+          -73.94,
+          40.8,
+          1930
+        ]
+      ],
+      [
+        [
+          -91.5,
+          31,
+          1940
+        ],
+        [
+          -118.24,
+          34.05,
+          1960
+        ]
+      ],
+      [
+        [
+          -80.5,
+          35,
+          1916
+        ],
+        [
+          -75.16,
+          39.95,
+          1930
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Great Migration (African American) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Great_Migration_(African_American)"
+      }
+    ]
+  },
+  {
+    "id": "partition-india",
+    "name": "Partition of India",
+    "kind": "forced",
+    "style": "flow",
+    "fromYear": 1947,
+    "toYear": 1948,
+    "peoples": [
+      "Hindus",
+      "Muslims",
+      "Sikhs"
+    ],
+    "confidence": "strong",
+    "confidenceNote": "The cited article gives between 12 and 20 million people displaced, and deaths estimated from about 200,000 to 2 million.",
+    "wikipedia": "Partition of India",
+    "summary": "The partition of British India into India and Pakistan in August 1947 caused one of the largest mass migrations in history, with widespread violence.",
+    "paths": [
+      [
+        [
+          74.34,
+          31.55,
+          1947
+        ],
+        [
+          74.87,
+          31.63,
+          1947
+        ]
+      ],
+      [
+        [
+          74.87,
+          31.63,
+          1947
+        ],
+        [
+          74.34,
+          31.55,
+          1947
+        ]
+      ],
+      [
+        [
+          71.5,
+          30.2,
+          1947
+        ],
+        [
+          77.2,
+          28.6,
+          1947
+        ]
+      ],
+      [
+        [
+          77.2,
+          28.6,
+          1947
+        ],
+        [
+          67,
+          24.86,
+          1947
+        ]
+      ],
+      [
+        [
+          90.4,
+          23.8,
+          1947
+        ],
+        [
+          88.36,
+          22.57,
+          1947
+        ]
+      ],
+      [
+        [
+          88.36,
+          22.57,
+          1947
+        ],
+        [
+          90.4,
+          23.8,
+          1947
+        ]
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Partition of India (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Partition_of_India"
+      }
+    ]
+  }
+]
