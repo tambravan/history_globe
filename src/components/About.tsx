@@ -1,3 +1,63 @@
+import { useEffect, useState } from 'react';
+
+type Settings = { writer: 'cli' | 'api' | 'wikipedia'; hasKey: boolean; keyFromEnv: boolean };
+
+/** Who writes entries, and a field for the user's own Claude API key. */
+function EntryWriter() {
+  const [settings, setSettings] = useState<Settings>();
+  const [key, setKey] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    fetch('/api/settings').then((r) => r.json()).then(setSettings).catch(() => {});
+  }, []);
+
+  const save = async (apiKey: string | null) => {
+    setBusy(true);
+    setError('');
+    try {
+      const res = await fetch('/api/settings', {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ apiKey }),
+      });
+      const body = await res.json();
+      if (!res.ok) throw new Error(body.error);
+      setSettings(body);
+      setKey('');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (!settings) return null;
+  return (
+    <>
+      <h3>Who writes the entries</h3>
+      <p>
+        {settings.writer === 'cli' && <>Your Claude Code CLI writes them, using your Claude Code login.</>}
+        {settings.writer === 'api' && <>Claude writes them through the Claude API, billed to your API key.</>}
+        {settings.writer === 'wikipedia' && <>Nobody yet. You’ll see Wikipedia’s own text until you install the Claude Code CLI or add a Claude API key.</>}
+      </p>
+      {settings.writer !== 'cli' && !settings.keyFromEnv && (
+        settings.hasKey ? (
+          <p>An API key is saved on this computer. <button className="link" disabled={busy} onClick={() => save(null)}>Remove it</button></p>
+        ) : (
+          <form className="key-form" onSubmit={(e) => { e.preventDefault(); if (key.trim()) save(key); }}>
+            <input type="password" placeholder="sk-ant-…" value={key} onChange={(e) => setKey(e.target.value)} autoComplete="off" spellCheck={false} />
+            <button className="ghost-btn" disabled={busy || !key.trim()}>{busy ? 'Checking…' : 'Save key'}</button>
+          </form>
+        )
+      )}
+      {!settings.hasKey && settings.writer !== 'cli' && (
+        <p className="hint">Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noreferrer">console.anthropic.com</a>. It’s stored encrypted on this computer and only sent to Anthropic.</p>
+      )}
+      {error && <div className="note error">{error}</div>}
+    </>
+  );
+}
+
 export default function About({ onClose }: { onClose: () => void }) {
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -38,13 +98,14 @@ export default function About({ onClose }: { onClose: () => void }) {
         </p>
         <h3>Articles</h3>
         <p>
-          Entries are built from Wikipedia and Wikidata (CC BY-SA). A local, headless Claude Code session writes each entry
-          using only the fetched articles, and puts the exact supporting quote after every claim. The server then checks
+          Entries are built from Wikipedia and Wikidata (CC BY-SA). Claude writes each entry, through your Claude Code CLI or
+          your own API key, using only the fetched articles, and puts the exact supporting quote after every claim. The server then checks
           each quote word for word against the article text, and any quote it can’t find is marked as unverified. Each
           source links to the exact version of the article that was read. If the
-          sources don’t cover a topic, the entry says so. If the Claude Code CLI isn’t installed, the app shows Wikipedia’s
+          sources don’t cover a topic, the entry says so. With neither set up, the app shows Wikipedia’s
           own sections instead. In both cases, use the “Books and scholarship” and reference search links to go deeper.
         </p>
+        <EntryWriter />
       </div>
     </div>
   );

@@ -2,18 +2,32 @@
 // Uses whatever login the local Claude Code CLI has, so no API key is needed.
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Semaphore } from './semaphore.ts';
 
-const BIN = process.env.CLAUDE_BIN || 'claude';
 const TIMEOUT_MS = 10 * 60_000;
 const sessions = new Semaphore(2);
 
-export function claudeAvailable(): boolean {
-  if (process.env.HISTORY_GLOBE_AI === 'off') return false;
-  return spawnSync(BIN, ['--version'], { encoding: 'utf8' }).status === 0;
+// Apps opened from Finder or the Start menu don't get the shell's PATH, so also try the usual install locations.
+const CANDIDATES = [
+  'claude',
+  join(homedir(), '.local', 'bin', 'claude'),
+  join(homedir(), '.claude', 'local', 'claude'),
+  '/opt/homebrew/bin/claude',
+  '/usr/local/bin/claude',
+];
+
+let bin: string | null | undefined;
+/** The first `claude` CLI that runs, or null. Found once per process. */
+export function claudeBin(): string | null {
+  if (bin !== undefined) return bin;
+  const tries = process.env.CLAUDE_BIN ? [process.env.CLAUDE_BIN] : CANDIDATES;
+  const runs = (b: string) => spawnSync(b, ['--version'], { encoding: 'utf8' }).status === 0;
+  return (bin = tries.find(runs) ?? null);
 }
+
+export const claudeAvailable = () => claudeBin() !== null;
 
 // An empty working directory, so no project CLAUDE.md or files reach the session.
 let cwd: string | undefined;
@@ -39,7 +53,7 @@ export async function* runClaude(opts: { system: string; prompt: string }): Asyn
     if (process.env.CLAUDE_EFFORT) args.push('--effort', process.env.CLAUDE_EFFORT);
 
     // No shell: arguments and the prompt (on stdin) are never interpreted.
-    const proc = spawn(BIN, args, { cwd: sessionDir(), stdio: ['pipe', 'pipe', 'pipe'] });
+    const proc = spawn(claudeBin() ?? 'claude', args, { cwd: sessionDir(), stdio: ['pipe', 'pipe', 'pipe'] });
     child = proc;
     let stderr = '';
     proc.stderr.setEncoding('utf8').on('data', (d: string) => { stderr += d; });

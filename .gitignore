@@ -6,3 +6,6 @@ server/cache.db*
 .env
 data/tmp
 *.tsbuildinfo
+build/
+release/
+server/settings.json

@@ -5,9 +5,9 @@ import { ordinal } from '../shared/format.ts';
 import { Semaphore } from './semaphore.ts';
 
 // Wikimedia asks for contact info (email or URL) in the User-Agent; without it,
-// requests are limited to ~10/minute. Set WIKIMEDIA_CONTACT in .env.
-const CONTACT = process.env.WIKIMEDIA_CONTACT?.trim();
-const UA = `HistoryGlobe/0.1 (personal local history study tool${CONTACT ? `; ${CONTACT}` : ''})`;
+// requests are limited to ~10/minute. Defaults to the project page; WIKIMEDIA_CONTACT overrides it.
+const CONTACT = process.env.WIKIMEDIA_CONTACT?.trim() || 'https://github.com/tambravan/history_globe';
+const UA = `HistoryGlobe/0.1 (history study app; ${CONTACT})`;
 
 // Wikimedia etiquette: at most 3 concurrent requests.
 const requests = new Semaphore(3);
@@ -29,7 +29,7 @@ async function getJson(url: string, params: Record<string, string>) {
       continue;
     }
     if (res.status === 429 && !CONTACT) {
-      throw new Error('Wikipedia is rate-limiting requests. Add WIKIMEDIA_CONTACT (an email or URL) to .env to raise the limit from ~10 to 200 requests/minute, then restart.');
+      throw new Error('Wikipedia is rate-limiting requests. Wait a minute and try again.');
     }
     throw new Error(`${u.host} ${res.status}`);
   }

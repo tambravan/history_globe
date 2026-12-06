@@ -3,7 +3,7 @@
 // quote marker, which we verify against the source text before showing it.
 import type { Block, Citation, Source } from '../shared/types.ts';
 import { articleText, existingTitles, fetchArticle, passageUrl, type Article } from './wiki.ts';
-import { runClaude } from './claudeCode.ts';
+import { runWriter } from './writer.ts';
 import { CiteParser, normalize, quoteInSource } from './cite.ts';
 
 export type SourceDoc = { article: Article; text: string; truncated: boolean };
@@ -123,7 +123,7 @@ export async function* synthesize(docs: SourceDoc[]): AsyncGenerator<SynthEvent,
     }
   }
 
-  for await (const chunk of runClaude({ system: SYSTEM, prompt })) yield* handle(parser.feed(chunk));
+  for await (const chunk of runWriter({ system: SYSTEM, prompt })) yield* handle(parser.feed(chunk));
   yield* handle(parser.flush());
   return blocks;
 }

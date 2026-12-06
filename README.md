@@ -3,7 +3,22 @@
 An interactive globe for studying how states, peoples, and migrations changed over time. Drag the year slider to
 redraw the borders for that year. Click any state, people, or migration path to read a detailed, cited entry about it.
 
-## Setup
+## Download
+
+Get the installer for your system from the [latest release](https://github.com/tambravan/history_globe/releases/latest):
+`.dmg` for macOS (`arm64` for Apple silicon, `x64` for Intel), `.exe` for Windows, `.AppImage` for Linux.
+
+The app isn't code-signed yet, so the first launch shows a warning:
+
+- **macOS:** open the app once, then go to System Settings → Privacy & Security and click **Open Anyway**.
+- **Windows:** click **More info → Run anyway**.
+- **Linux:** `chmod +x History-Globe-*.AppImage`, then run it.
+
+Entries are written by Claude. If the [Claude Code CLI](https://code.claude.com) is installed and signed in, the app uses
+it. Otherwise, add your own Claude API key under **About the data** (it's billed to your API account). Without
+either, the app shows Wikipedia's own text.
+
+## Development setup
 
 ```bash
 npm install
@@ -32,14 +47,15 @@ npm test
 
 ### `.env`
 
-No API key is needed. Entries are written by a headless Claude Code session (`claude -p`) that uses your existing
-Claude Code login, so the [Claude Code CLI](https://code.claude.com) must be installed and signed in. All variables are
-optional.
+Entries are written by a headless Claude Code session (`claude -p`) that uses your existing Claude Code login when the
+[Claude Code CLI](https://code.claude.com) is installed. Without it, they're written through the Claude API with the key
+saved in the app or `ANTHROPIC_API_KEY`. All variables are optional.
 
 | Variable | Purpose |
 |---|---|
-| `WIKIMEDIA_CONTACT` | An email address or URL to include in the User-Agent. Wikimedia limits clients without contact info to about 10 requests per minute, and one entry needs about 9. |
-| `CLAUDE_MODEL`, `CLAUDE_EFFORT` | Override the model and effort level the headless session uses. |
+| `WIKIMEDIA_CONTACT` | An email address or URL for the User-Agent that Wikimedia asks for. Defaults to this repo's URL. |
+| `ANTHROPIC_API_KEY` | A Claude API key, used when the `claude` CLI isn't installed. |
+| `CLAUDE_MODEL`, `CLAUDE_EFFORT` | Override the model and effort level used to write entries (API default: `claude-opus-5-5` at `high`). |
 | `CLAUDE_BIN` | Path to the `claude` CLI if it isn't on your `PATH`. |
 | `HISTORY_GLOBE_AI=off` | Show Wikipedia's own sections instead of Claude-written entries. |
 
@@ -65,3 +81,40 @@ optional.
   - Generation runs as a job keyed by article (`server/jobs.ts`). Closing the panel doesn't waste a half-written entry,
     and opening the same subject twice joins the running job. Finished entries are cached in `server/cache.db`; the
     "refresh" link rebuilds one, and the old version is kept until the new one is ready.
+
+## Desktop app
+
+The desktop app is an [Electron](https://www.electronjs.org) shell (`electron/main.ts`). It runs the same server
+(`createApp` in `server/app.ts`) on a random localhost port, serves the built web app and tiles from it, and opens a
+window on it. The entry cache and the saved API key (encrypted with the OS keychain) live in the app's data folder,
+for example `~/Library/Application Support/History Globe` on macOS.
+
+```bash
+npm run app     # build and open the desktop app from this checkout
+npm run dist    # build installers for this OS into release/ (add `-- --publish never` to skip uploading)
+```
+
+Windows and Linux builds update themselves from GitHub Releases. Unsigned macOS builds can't, so they show a
+"new version available" dialog that links to the release.
+
+## Releasing
+
+Pushing a version tag builds the installers for macOS, Windows and Linux in GitHub Actions
+(`.github/workflows/release.yml`) and attaches them to a GitHub Release for that tag:
+
+```bash
+npm version patch           # or minor / major: bumps package.json and creates the tag
+git push --follow-tags
+```
+
+The vector tiles are too large for git, so the workflow downloads them from the `data-v1` release. When you rebuild
+them, upload them as a new data release and update `TILES_RELEASE` in the workflow:
+
+```bash
+npm run data
+gh release create data-v2 public/tiles/borders.pmtiles --title "Tile data v2" --notes "Border tiles" --prerelease --latest=false
+```
+
+Users can only download releases from a public repository. While this repo is private, releases are visible only to
+you.
+

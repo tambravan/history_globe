@@ -73,7 +73,7 @@ function EntityView({ entity, trail }: { entity: Entity; trail: Entity[] }) {
             {meta.mode === 'ai'
               ? <>Written by Claude <b>only from the sources listed below</b>. Each numbered marker shows the quoted passage it rests on, and every quote is checked word for word against the source text.{' '}
                   {cites.length > 0 && <CiteStats cites={cites} />}</>
-              : <>Showing Wikipedia’s article text directly. Install the Claude Code CLI (<code>claude</code>) to get synthesized, cited study entries.</>}
+              : <>Showing Wikipedia’s article text directly. For written, cited study entries, install the Claude Code CLI or add a Claude API key under “About the data”.</>}
             {meta.cachedAt && <> · cached {new Date(meta.cachedAt).toLocaleDateString()} <button className="link" onClick={() => setRefresh((n) => n + 1)}>refresh</button></>}
           </div>
         )}
