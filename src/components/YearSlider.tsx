@@ -46,7 +46,7 @@ export default function YearSlider() {
   const commitDraft = () => {
     if (draft !== null) {
       const y = parseYear(draft);
-      if (y !== null) setYear(y === 0 ? 1 : y);
+      if (y !== null) setYear(y);
     }
     setDraft(null);
   };
@@ -105,10 +105,7 @@ export default function YearSlider() {
           step={0.1}
           value={yearToPos(year)}
           style={{ '--fill': pct(year) } as React.CSSProperties}
-          onChange={(e) => {
-            const y = posToYear(Number(e.target.value));
-            setYear(y === 0 ? 1 : y);
-          }}
+          onChange={(e) => setYear(posToYear(Number(e.target.value)))}
           aria-label="Year slider"
         />
         <div className="ticks">

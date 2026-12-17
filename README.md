@@ -37,10 +37,21 @@ curl -s https://api.github.com/repos/aourednik/historical-basemaps/contents/geoj
   | xargs -n1 -P8 curl -sLO
 ```
 
+For the population card, also download (both optional; without them the card is hidden):
+
+- **HYDE 3.3** gridded population from [Utrecht University](https://doi.org/10.24416/UU01-AEZZIT) (CC BY 4.0). The
+  site blocks scripted downloads, so open it in a browser and save the `baseline/zip/<year>_pop.zip` files into
+  `data/raw/hyde/`. Take at least every 1000 years from `4000BC` to `0AD`, every century from `100AD` to `2000AD`
+  and `2020AD`. The decades from 1710 to 1990 make modern figures more precise.
+- **Historical Urban Population, 3700 BC – AD 2000** (Reba, Reitsma & Seto 2016) from
+  [NASA SEDAC](https://www.earthdata.nasa.gov/data/catalog/esdis-ciesin-sedac-uspat-hup-1.0) (free Earthdata login).
+  Put its CSV files into `data/raw/cities/`.
+
 Build the tiles (about 30 seconds) and run the app:
 
 ```bash
-npm run data    # → public/tiles/borders.pmtiles + public/data/polity-index.json
+npm run data    # → public/tiles/borders.pmtiles, polity-index.json, population.json, cities.json
+npm run data:population   # just the population files
 npm run dev     # web on http://localhost:5173, API on :8787
 npm test
 ```
@@ -66,6 +77,10 @@ saved in the app or `ANTHROPIC_API_KEY`. All variables are optional.
   filters entirely on the client.
   - [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria) (Seshat, CC BY 4.0) covers states from 3400 BCE to 2024 CE.
   - [historical-basemaps](https://github.com/aourednik/historical-basemaps) (GPL-3.0) covers peoples, tribes, and cultural regions from 123,000 BCE onward. Each snapshot stays on screen until the next one.
+- **Population.** `data-pipeline/population.ts` rasterises every Cliopatria state onto a 10-arcminute grid and sums
+  the HYDE 3.3 population grid inside it at each HYDE timestep. Composite states such as the British Empire are
+  ranked as one, in place of their members. Cities from Reba et al. are assigned to the states whose borders contain
+  them, year by year. The client interpolates both between timesteps.
 - **Migrations.** `public/data/migrations.json` is curated by hand. Each entry has dated waypoints, a kind (migration,
   conquest, or forced displacement), a confidence level, and its sources.
 - **Entries.** `server/` is a small Hono API.

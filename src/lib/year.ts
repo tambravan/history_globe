@@ -1,3 +1,4 @@
+import type { ExpressionSpecification } from 'maplibre-gl';
 import { ordinal } from '../../shared/format.ts';
 
 export const MIN_YEAR = -123000;
@@ -33,6 +34,9 @@ export function yearToPos(year: number): number {
 
 export const clampYear = (y: number) => Math.max(MIN_YEAR, Math.min(MAX_YEAR, Math.round(y)));
 
+/** A clamped year the map can show; there is no year 0, so it becomes 1 CE. */
+export const normalizeYear = (y: number) => clampYear(y) || 1;
+
 /** Historians' convention: there is no year 0 (1 BCE is followed by 1 CE). */
 export function stepYear(year: number, delta: number): number {
   let y = clampYear(year + delta);
@@ -62,7 +66,7 @@ export function parseYear(input: string): number | null {
 }
 
 /** MapLibre filter selecting features valid in `year`. */
-export function yearFilter(year: number): any[] {
+export function yearFilter(year: number): ExpressionSpecification {
   return ['all', ['<=', ['get', 'from'], year], ['>=', ['get', 'to'], year]];
 }
 
@@ -70,7 +74,7 @@ export const TICKS = [-100000, -10000, -2000, 1, 1000, 2024];
 
 /** "2nd century BCE", or "c. 12,000 years ago" for deep prehistory. */
 export function eraLabel(y: number): string {
-  if (y < -10000) return `c. ${Math.round((2025 - y) / 1000).toLocaleString('en-US')},000 years ago`;
+  if (y < -10000) return `c. ${Math.round((NOW - y) / 1000).toLocaleString('en-US')},000 years ago`;
   if (y < -3000) return `${ordinal(Math.ceil(-y / 1000))} millennium BCE`;
   if (y <= 0) return `${ordinal(Math.max(1, Math.ceil(-y / 100)))} century BCE`;
   return `${ordinal(Math.ceil(y / 100))} century CE`;

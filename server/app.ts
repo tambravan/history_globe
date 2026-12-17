@@ -3,7 +3,8 @@ import { DatabaseSync } from 'node:sqlite';
 import { Hono } from 'hono';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { streamSSE } from 'hono/streaming';
-import type { ArticleMeta, Block, EntityMeta } from '../shared/types.ts';
+import type { ArticleMeta, Block, EntityMeta, Settings } from '../shared/types.ts';
+import { errorMessage } from '../shared/format.ts';
 import { articleUrl, fetchArticle, fetchFacts, resolve, scholarlyLinks, searchLinks, type Resolved } from './wiki.ts';
 import { gatherSources, sourcesOf, synthesize } from './synthesize.ts';
 import { follow, jobFor } from './jobs.ts';
@@ -83,7 +84,7 @@ export function createApp({ dataDir, staticDirs = [], secrets }: AppOptions) {
     await next();
   });
 
-  const settings = () => ({ writer: currentWriter(), hasKey: !!keys.get(), keyFromEnv: keys.fromEnv() });
+  const settings = (): Settings => ({ writer: currentWriter(), hasKey: !!keys.get(), keyFromEnv: keys.fromEnv() });
   app.get('/api/health', (c) => c.json({ ok: true, ai: currentWriter() !== 'wikipedia' }));
   app.get('/api/settings', (c) => c.json(settings()));
 
@@ -97,7 +98,7 @@ export function createApp({ dataDir, staticDirs = [], secrets }: AppOptions) {
       try {
         await checkApiKey(key);
       } catch (e) {
-        return c.json({ error: `That key didn’t work: ${e instanceof Error ? e.message : e}` }, 400);
+        return c.json({ error: `That key didn’t work: ${errorMessage(e)}` }, 400);
       }
     }
     await keys.set(key);
@@ -154,7 +155,7 @@ export function createApp({ dataDir, staticDirs = [], secrets }: AppOptions) {
         }
       } catch (err) {
         console.error(err);
-        if (!closed) await send('error', { message: err instanceof Error ? err.message : String(err) });
+        if (!closed) await send('error', { message: errorMessage(err) });
       }
     });
   });

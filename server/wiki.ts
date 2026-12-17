@@ -28,9 +28,6 @@ async function getJson(url: string, params: Record<string, string>) {
       await new Promise((r) => setTimeout(r, Math.min(wait, 8000)));
       continue;
     }
-    if (res.status === 429 && !CONTACT) {
-      throw new Error('Wikipedia is rate-limiting requests. Wait a minute and try again.');
-    }
     throw new Error(`${u.host} ${res.status}`);
   }
 }
@@ -102,12 +99,9 @@ export async function resolve(opts: { qid?: string; title?: string; name?: strin
     const ids: string[] = (wd.search ?? []).map((x: any) => x.id);
     if (ids.length) {
       const links = await getJson(WD, { action: 'wbgetentities', ids: ids.join('|'), props: 'sitelinks', sitefilter: 'enwiki' });
-      for (const id of ids) {
-        const title = links.entities?.[id]?.sitelinks?.enwiki?.title;
-        if (title && (await existingArticle([title]))) {
-          return { title, qid: id, matchNote: inexactNote(name, title) };
-        }
-      }
+      const titles = ids.map((id) => links.entities?.[id]?.sitelinks?.enwiki?.title).filter(Boolean);
+      const hit = titles.length ? await existingArticle(titles) : null;
+      if (hit) return { ...hit, matchNote: inexactNote(name, hit.title) };
     }
 
     const d = await getJson(WP, {
@@ -143,6 +137,7 @@ const SKIP_SELECTORS = [
   '.mw-editsection', '.thumb', '.infobox', '.sidebar', '.metadata', '.ambox', '.shortdescription',
   '.noprint', 'math', '.mwe-math-element', 'link',
 ];
+const SKIP_SELECTOR = SKIP_SELECTORS.join(', ');
 
 const clean = (s: string) =>
   s.replace(/\[\d+\]|\[[a-z]\]|\[citation needed\]|\[note \d+\]/gi, '').replace(/\s+/g, ' ').trim();
@@ -214,7 +209,7 @@ export async function fetchArticle(title: string): Promise<Article> {
       continue;
     }
     if (SKIP_SELECTORS.some((s) => s.startsWith('.') ? node.classList.contains(s.slice(1)) : node.tagName === s.toUpperCase())) continue;
-    for (const sel of SKIP_SELECTORS) node.querySelectorAll(sel).forEach((n) => n.remove());
+    node.querySelectorAll(SKIP_SELECTOR).forEach((n) => n.remove());
     if (node.tagName === 'P') {
       const t = clean(node.text);
       if (t) current.paragraphs.push(t);

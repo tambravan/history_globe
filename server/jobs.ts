@@ -2,6 +2,8 @@
 // connection: closing the panel doesn't waste a half-written entry (it finishes and
 // is cached), and a second request for the same article joins the running job.
 
+import { errorMessage } from '../shared/format.ts';
+
 export type JobEvent = { event: string; data: unknown };
 const TERMINAL = new Set(['done', 'error']);
 
@@ -12,11 +14,6 @@ class Job {
   emit(event: string, data: unknown) {
     this.events.push({ event, data });
     for (const notify of this.listeners) notify();
-  }
-
-  get finished() {
-    const last = this.events.at(-1);
-    return last !== undefined && TERMINAL.has(last.event);
   }
 }
 
@@ -31,7 +28,7 @@ export function jobFor(key: string, work: (emit: Job['emit']) => Promise<void>):
   work(job.emit.bind(job))
     .catch((err) => {
       console.error(`[job ${key}]`, err);
-      job.emit('error', { message: err instanceof Error ? err.message : String(err) });
+      job.emit('error', { message: errorMessage(err) });
     })
     .finally(() => running.delete(key));
   return job;
@@ -46,7 +43,6 @@ export async function* follow(job: Job): AsyncGenerator<JobEvent> {
       yield ev;
       if (TERMINAL.has(ev.event)) return;
     }
-    if (job.finished) return;
     await new Promise<void>((resolve) => {
       const notify = () => {
         job.listeners.delete(notify);

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { eraLabel, formatYear, parseYear, posToYear, stepYear, yearFilter, yearToPos, MIN_YEAR, MAX_YEAR, SLIDER_MAX } from '../src/lib/year.ts';
-import { snapshotRanges, snapshotYear, colorFor, nameKey } from '../data-pipeline/lib.ts';
+import { snapshotRanges, snapshotYear, colorFor, nameKey, rasterize, pointInGeometry, parseAscGrid, parseCsv, cityColumnYear, hydeYear } from '../data-pipeline/lib.ts';
+import { popAt, topStates, citiesOf, cityPop, formatPop } from '../src/lib/population.ts';
+import type { City, PopulationEntry } from '../shared/types.ts';
 import { densify, routeProgress, migrationGeoJSON, type Migration } from '../src/lib/migrations.ts';
 import { layout } from '../src/lib/content.ts';
 
@@ -153,5 +155,86 @@ describe('route heads', () => {
     const parts = migrationGeoJSON([m], 60).features.map((f: any) => f.properties.part);
     expect(parts.filter((p: string) => p === 'head')).toHaveLength(1);
     expect(parts.filter((p: string) => p === 'done')).toHaveLength(2);
+  });
+});
+
+describe('population grid', () => {
+  const square = { type: 'Polygon', coordinates: [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]] };
+  it('rasterizes cell centres inside a polygon, with holes and multipolygons', () => {
+    // 360×180 grid: 1° cells, so a 10°×10° square covers exactly 100 cells.
+    expect(rasterize(square, 360, 180)).toHaveLength(100);
+    const holed = { type: 'Polygon', coordinates: [...square.coordinates, [[2, 2], [4, 2], [4, 4], [2, 4], [2, 2]]] };
+    expect(rasterize(holed, 360, 180)).toHaveLength(96);
+    const multi = { type: 'MultiPolygon', coordinates: [square.coordinates, [[[20, 0], [25, 0], [25, 5], [20, 5], [20, 0]]]] };
+    expect(rasterize(multi, 360, 180)).toHaveLength(125);
+    // Row 0 is the north edge: the cell north-east of (0°, 0°) is row 89, column 180.
+    expect(rasterize(square, 360, 180)).toContain(89 * 360 + 180);
+  });
+  it('gives a shape smaller than a cell the cell it sits in', () => {
+    const tiny = { type: 'Polygon', coordinates: [[[0.2, 0.2], [0.4, 0.2], [0.4, 0.4], [0.2, 0.2]]] };
+    expect([...rasterize(tiny, 360, 180)]).toEqual([89 * 360 + 180]);
+  });
+  it('tests points against polygons', () => {
+    expect(pointInGeometry(square, 5, 5)).toBe(true);
+    expect(pointInGeometry(square, 15, 5)).toBe(false);
+  });
+  it('sums an ASCII grid into a coarser one', () => {
+    const asc = 'ncols 4\nnrows 2\nxllcorner -180\nyllcorner -90\ncellsize 90\nNODATA_value -9999\n1 2 3.5 -9999\n4 1e2 0 6\n';
+    expect([...parseAscGrid(Buffer.from(asc), 2, 1)]).toEqual([107, 9.5]);
+  });
+  it('reads years from file and column names', () => {
+    expect(hydeYear('popc_3000BC.asc')).toBe(-3000);
+    expect(hydeYear('1000AD_pop.zip')).toBe(1000);
+    expect(cityColumnYear('BC_3700')).toBe(-3700);
+    expect(cityColumnYear('AD 1000')).toBe(1000);
+    expect(cityColumnYear('1500AD')).toBe(1500);
+    expect(cityColumnYear('Latitude')).toBeNull();
+  });
+  it('parses quoted CSV fields', () => {
+    expect(parseCsv('City,Pop\r\n"Xi\'an, ""old""",1\n\nRome,2')).toEqual([['City', 'Pop'], ['Xi\'an, "old"', '1'], ['Rome', '2']]);
+  });
+});
+
+describe('population ranking', () => {
+  const entry = (name: string, spans: PopulationEntry['spans']): PopulationEntry =>
+    ({ name, wikipedia: '', wikidata: '', from: Math.min(...spans.map((s) => s[0])), to: Math.max(...spans.map((s) => s[1])), bbox: [0, 0, 1, 1], spans });
+  it('interpolates geometrically and holds the ends', () => {
+    expect(popAt([[0, 100], [100, 400]], 50)).toBeCloseTo(200);
+    expect(popAt([[0, 100], [100, 400]], -50)).toBe(100);
+    expect(popAt([[0, 100], [100, 400]], 500)).toBe(400);
+  });
+  it('sums a state\'s shapes in that year and ignores states not on the map', () => {
+    const a = entry('A', [[0, 99, [[0, 10], [100, 10]]], [50, 99, [[0, 5], [100, 5]]]]);
+    const b = entry('B', [[0, 60, [[0, 12], [100, 12]]]]);
+    expect(topStates([a, b], 30).map((s) => s.entry.name)).toEqual(['B', 'A']);
+    expect(topStates([a, b], 70)).toEqual([{ entry: a, pop: 15 }]);
+    expect(topStates([a, b], 200)).toEqual([]);
+  });
+  it('lists a state\'s cities of known size, largest first', () => {
+    const city = (name: string, pops: City['pops'], rulers: City['rulers']): City => ({ name, lon: 0, lat: 0, pops, rulers });
+    const cities = [
+      city('Small', [[100, 1000]], [[0, 500, 'A']]),
+      city('Big', [[100, 9000]], [[0, 500, 'A']]),
+      city('Old', [[-500, 50000]], [[0, 500, 'A']]),
+      city('Later', [[300, 80000]], [[0, 500, 'A']]),
+      city('Elsewhere', [[100, 99999]], [[0, 500, 'B']]),
+    ];
+    expect(citiesOf(cities, 'A', 150).map((c) => [c.city.name, c.pop])).toEqual([['Big', 9000], ['Small', 1000]]);
+    expect(citiesOf(cities, 'A', 600)).toEqual([]);
+  });
+  it('interpolates city sizes across short gaps only', () => {
+    const c: City = { name: 'C', lon: 0, lat: 0, pops: [[-300, 100], [100, 400], [1975, 846000]], rulers: [] };
+    expect(cityPop(c, -100)).toBeCloseTo(200);
+    expect(cityPop(c, 140)).toBe(400);
+    expect(cityPop(c, 1900)).toBeNull();
+    expect(cityPop(c, 2000)).toBe(846000);
+    expect(cityPop(c, 2100)).toBeNull();
+  });
+  it('formats populations compactly', () => {
+    expect(formatPop(1_234_000_000)).toBe('1.23B');
+    expect(formatPop(123_400_000)).toBe('123M');
+    expect(formatPop(12_440_000)).toBe('12.4M');
+    expect(formatPop(850_400)).toBe('850k');
+    expect(formatPop(999_700)).toBe('1.0M');
   });
 });

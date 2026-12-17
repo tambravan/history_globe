@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Globe from './components/Globe.tsx';
 import YearSlider from './components/YearSlider.tsx';
 import InfoPanel from './components/InfoPanel.tsx';
@@ -6,7 +6,9 @@ import Search from './components/Search.tsx';
 import About from './components/About.tsx';
 import { useStore, type Layers } from './store.ts';
 import { activeMigrations } from './lib/migrations.ts';
-import { formatYear } from './lib/year.ts';
+import { formatYear, PIVOT_YEAR } from './lib/year.ts';
+import { bordersEntity, migrationEntity } from './lib/entities.ts';
+import { formatPop, topStates } from './lib/population.ts';
 
 const LAYERS: Array<{ key: keyof Layers; label: string; source: string; swatch: string }> = [
   { key: 'polities', label: 'States & empires', source: 'Cliopatria', swatch: 'sw-state' },
@@ -23,6 +25,9 @@ export default function App() {
 
   useEffect(() => {
     fetch('/data/migrations.json').then((r) => r.json()).then(useStore.getState().setMigrations).catch(() => {});
+    // Built by `npm run data:population`; without it the population card stays hidden.
+    Promise.all(['/data/population.json', '/data/cities.json'].map((u) => fetch(u).then((r) => (r.ok ? r.json() : [])).catch(() => [])))
+      .then(([population, cities]) => useStore.getState().setPopulation(population, cities));
   }, []);
 
   return (
@@ -38,14 +43,32 @@ export default function App() {
           <span>History Globe</span>
         </div>
         <Search />
-        <button className="ghost-btn about-btn" onClick={() => setAbout(true)}>About the data</button>
+        <ProjectionToggle />
+        <button className="ghost-btn about-btn" onClick={() => setAbout(true)}>About<span className="about-long"> the data</span></button>
       </header>
 
-      <LayersCard />
+      <div className="left-col">
+        <LayersCard />
+        <PopulationCard />
+      </div>
 
       <YearSlider />
       <InfoPanel />
       {about && <About onClose={() => setAbout(false)} />}
+    </div>
+  );
+}
+
+function ProjectionToggle() {
+  const projection = useStore((s) => s.projection);
+  const { setProjection } = useStore.getState();
+  return (
+    <div className="seg projection-toggle" role="group" aria-label="Map view">
+      {(['globe', 'flat'] as const).map((p) => (
+        <button key={p} className={projection === p ? 'on' : ''} aria-pressed={projection === p} onClick={() => setProjection(p)}>
+          {p === 'globe' ? 'Globe' : 'Flat'}
+        </button>
+      ))}
     </div>
   );
 }
@@ -75,11 +98,7 @@ function LayersCard() {
           <div className="card-title">Movements in {formatYear(year)}</div>
           {active.length === 0 && <div className="muted small">None in the curated set.</div>}
           {active.map((m) => (
-            <button
-              key={m.id}
-              className={`mig-link ${m.kind}`}
-              onClick={() => open({ kind: 'migration', name: m.name, wikipedia: m.wikipedia, from: m.fromYear, to: m.toYear, migration: m })}
-            >
+            <button key={m.id} className={`mig-link ${m.kind}`} onClick={() => open(migrationEntity(m))}>
               {m.name}
             </button>
           ))}
@@ -89,6 +108,50 @@ function LayersCard() {
             <span><i className="ln forced" />forced</span>
           </div>
         </div>
+      )}
+    </section>
+  );
+}
+
+function PopulationCard() {
+  const year = useStore((s) => s.year);
+  const population = useStore((s) => s.population);
+  const selected = useStore((s) => s.trail.at(-1)?.name);
+  const { open, requestFly } = useStore.getState();
+  const [collapsed, setCollapsed] = useState(false);
+  const top = useMemo(() => topStates(population, year), [population, year]);
+  if (!population.length) return null;
+
+  return (
+    <section className="population card" aria-label="Most populous states">
+      <button className="card-head" onClick={() => setCollapsed((c) => !c)} aria-expanded={!collapsed}>
+        <span className="card-title">Most populous in {formatYear(year)}</span>
+        <span className="chev" aria-hidden>{collapsed ? '▸' : '▾'}</span>
+      </button>
+      {!collapsed && (
+        <>
+          {top.length === 0 && (
+            <div className="muted small">{year < PIVOT_YEAR ? 'No states are mapped before 3400 BCE.' : 'No estimates for this year.'}</div>
+          )}
+          <ol className="pop-list">
+            {top.map(({ entry, pop }, i) => (
+              <li key={entry.name}>
+                <button
+                  className={entry.name === selected ? 'on' : ''}
+                  onClick={() => { open(bordersEntity('polities', entry)); requestFly(entry.bbox); }}
+                >
+                  <span className="pop-rank">{i + 1}</span>
+                  <span className="pop-name">{entry.name}</span>
+                  <span className="pop-num">{formatPop(pop)}</span>
+                  <span className="pop-bar" style={{ width: `${(pop / top[0].pop) * 100}%` }} aria-hidden />
+                </button>
+              </li>
+            ))}
+          </ol>
+          <div className="pop-note" title="HYDE spreads regional population estimates over land use, and the borders are reconstructions too, so treat these as rough orders of magnitude.">
+            Estimates: HYDE 3.3 population inside each state’s mapped borders.
+          </div>
+        </>
       )}
     </section>
   );

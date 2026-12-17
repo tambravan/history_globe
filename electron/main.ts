@@ -6,8 +6,12 @@ import { serve } from '@hono/node-server';
 import type { AddressInfo } from 'node:net';
 import { createApp } from '../server/app.ts';
 import type { Secrets } from '../server/settings.ts';
+import { errorMessage } from '../shared/format.ts';
 
 const REPO = 'tambravan/history_globe';
+
+// Run from the repo (`npm run app`), keep separate data, so it can run beside an installed copy.
+if (!app.isPackaged) app.setPath('userData', `${app.getPath('userData')} (dev)`);
 
 let origin = '';
 let win: BrowserWindow | null = null;
@@ -70,7 +74,7 @@ async function checkForUpdates() {
     });
     if (response === 0) shell.openExternal(release.html_url);
   } catch (e) {
-    console.warn('Update check failed:', e instanceof Error ? e.message : e);
+    console.warn('Update check failed:', errorMessage(e));
   }
 }
 
@@ -95,7 +99,7 @@ if (!app.requestSingleInstanceLock()) {
       origin = await startServer();
       console.log(`History Globe server on ${origin}`);
     } catch (e) {
-      dialog.showErrorBox('History Globe couldn’t start', e instanceof Error ? e.message : String(e));
+      dialog.showErrorBox('History Globe couldn’t start', errorMessage(e));
       app.quit();
       return;
     }

@@ -13,7 +13,8 @@
     "build:electron": "esbuild electron/main.ts --bundle --platform=node --format=cjs --target=node24 --external:electron --outfile=build/electron/main.cjs",
     "app": "npm run build && npm run build:electron && electron .",
     "dist": "npm run build && npm run build:electron && electron-builder",
-    "data": "tsx data-pipeline/build.ts",
+    "data": "tsx data-pipeline/build.ts && tsx data-pipeline/population.ts",
+    "data:population": "tsx data-pipeline/population.ts",
     "test": "vitest run"
   },
   "dependencies": {

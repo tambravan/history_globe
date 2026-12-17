@@ -9,6 +9,7 @@ import intersect from '@turf/intersect';
 import { featureCollection } from '@turf/helpers';
 import polylabel from 'polylabel';
 import { colorFor, nameKey, snapshotRanges, snapshotYear } from './lib.ts';
+import type { IndexEntry } from '../shared/types.ts';
 
 /** Visual centre of the largest ring-set of a (Multi)Polygon. */
 function labelPoint(geom: any): [number, number] | null {
@@ -60,10 +61,6 @@ const clio = JSON.parse(readFileSync(join(RAW, clioFile), 'utf8')).features as F
 
 const polities: Feature[] = [];
 const relations: Feature[] = [];
-type IndexEntry = {
-  name: string; wikipedia: string; wikidata: string; from: number; to: number;
-  bbox: [number, number, number, number]; peakYear: number; peakArea: number; source: string;
-};
 const index = new Map<string, IndexEntry>();
 
 for (const f of clio) {
@@ -136,12 +133,12 @@ const boxOf = (f: Feature) => {
   return b;
 };
 const overlaps = (a: number[], b: number[]) => a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1];
-function coveredByClio(ft: Feature, year: number, areaKm2: number): boolean {
-  if (year < -3400 || areaKm2 <= 0) return false;
+function coveredByClio(ft: Feature, alive: Feature[], areaKm2: number): boolean {
+  if (!alive.length || areaKm2 <= 0) return false;
   const box = boxOf(ft);
   let covered = 0;
-  for (const pf of polities) {
-    if (pf.properties.from > year || pf.properties.to < year || !overlaps(box, boxOf(pf))) continue;
+  for (const pf of alive) {
+    if (!overlaps(box, boxOf(pf))) continue;
     try {
       const hit = intersect(featureCollection([ft as any, pf as any]));
       if (hit) covered += turfArea(hit) / 1e6;
@@ -156,13 +153,15 @@ let skippedCovered = 0;
 
 for (const { f, y } of snapFiles) {
   const feats = JSON.parse(readFileSync(join(bmDir, f), 'utf8')).features as Feature[];
+  // Cliopatria states of that moment (none before its coverage starts).
+  const alive = y < -3400 ? [] : polities.filter((pf) => pf.properties.from <= y && pf.properties.to >= y);
   for (const ft of feats) {
     const p = ft.properties;
     if (!p.NAME || !ft.geometry) continue;
     const to = ranges.get(y)!;
     if (duplicatesClio(p.NAME, y, to)) { skippedDuplicates++; continue; }
     const areaKm2 = Math.round(turfArea(ft) / 1e6);
-    if (coveredByClio(ft, y, areaKm2)) { skippedCovered++; continue; }
+    if (coveredByClio(ft, alive, areaKm2)) { skippedCovered++; continue; }
     const minzoom = minzoomFor(areaKm2);
     cultural.push({
       type: 'Feature',

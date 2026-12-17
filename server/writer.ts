@@ -2,8 +2,7 @@
 // (entries then show Wikipedia's own text).
 import { claudeAvailable, runClaude } from './claudeCode.ts';
 import { runAnthropicApi } from './anthropicApi.ts';
-
-export type WriterKind = 'cli' | 'api' | 'wikipedia';
+import type { WriterKind } from '../shared/types.ts';
 
 let apiKey: () => string | undefined = () => undefined;
 

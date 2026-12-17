@@ -1,16 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import Fuse from 'fuse.js';
 import { useStore } from '../store.ts';
-import { clampYear, formatRange } from '../lib/year.ts';
+import { formatRange } from '../lib/year.ts';
+import { migrationBBox, type Migration } from '../lib/migrations.ts';
+import { bordersEntity, migrationEntity } from '../lib/entities.ts';
+import type { IndexEntry } from '../../shared/types.ts';
 
-type IndexEntry = {
-  name: string; wikipedia: string; wikidata: string; from: number; to: number;
-  bbox: [number, number, number, number]; peakYear: number; peakArea: number; source: 'cliopatria' | 'historical-basemaps';
-};
-
-type Result =
-  | { type: 'place'; item: IndexEntry }
-  | { type: 'migration'; id: string; name: string; from: number; to: number };
+type Result = { type: 'place'; item: IndexEntry } | { type: 'migration'; m: Migration };
 
 export default function Search() {
   const [index, setIndex] = useState<IndexEntry[]>([]);
@@ -27,9 +23,9 @@ export default function Search() {
     () => new Fuse<Result>(
       [
         ...index.map((item) => ({ type: 'place' as const, item })),
-        ...migrations.map((m) => ({ type: 'migration' as const, id: m.id, name: m.name, from: m.fromYear, to: m.toYear })),
+        ...migrations.map((m) => ({ type: 'migration' as const, m })),
       ],
-      { keys: ['item.name', 'name'], threshold: 0.3, ignoreLocation: true },
+      { keys: ['item.name', 'm.name'], threshold: 0.3, ignoreLocation: true },
     ),
     [index, migrations],
   );
@@ -39,23 +35,15 @@ export default function Search() {
     setQ('');
     (document.activeElement as HTMLElement | null)?.blur();
     if (r.type === 'migration') {
-      const m = migrations.find((x) => x.id === r.id)!;
-      setYear(Math.round((m.fromYear + m.toYear) / 2) || 1);
-      const pts = m.paths.flat();
-      const lons = pts.map((p) => p[0]);
-      const lats = pts.map((p) => p[1]);
-      requestFly([Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)]);
-      open({ kind: 'migration', name: m.name, wikipedia: m.wikipedia, from: m.fromYear, to: m.toYear, migration: m });
+      setYear((r.m.fromYear + r.m.toYear) / 2);
+      requestFly(migrationBBox(r.m));
+      open(migrationEntity(r.m));
       return;
     }
     const it = r.item;
-    setYear(clampYear(it.peakYear) || 1);
+    setYear(it.peakYear);
     requestFly(it.bbox);
-    open({
-      kind: it.source === 'cliopatria' ? 'polity' : 'cultural',
-      name: it.name, qid: it.wikidata || undefined, wikipedia: it.wikipedia || undefined, from: it.from, to: it.to,
-      src: it.source === 'cliopatria' ? 'Cliopatria (Seshat Global History Databank)' : 'historical-basemaps (A. Ourednik)',
-    });
+    open(bordersEntity(it.source === 'cliopatria' ? 'polities' : 'cultural', it));
   };
 
   return (
@@ -78,11 +66,11 @@ export default function Search() {
           {results.map((r, i) => (
             <li key={i}>
               <button onMouseDown={(e) => e.preventDefault()} onClick={() => pick(r)}>
-                <span className="sr-name">{r.type === 'place' ? r.item.name : r.name}</span>
+                <span className="sr-name">{r.type === 'place' ? r.item.name : r.m.name}</span>
                 <span className="sr-sub">
                   {r.type === 'place'
                     ? `${formatRange(r.item.from, r.item.to)} · ${r.item.source === 'cliopatria' ? 'state' : 'people / region'}`
-                    : `${formatRange(r.from, r.to)} · migration`}
+                    : `${formatRange(r.m.fromYear, r.m.toYear)} · migration`}
                 </span>
               </button>
             </li>

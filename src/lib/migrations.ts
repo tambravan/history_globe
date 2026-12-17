@@ -1,4 +1,5 @@
 // Turns curated migration records into GeoJSON for a given year.
+import type { Feature, FeatureCollection } from 'geojson';
 
 export type Migration = {
   id: string;
@@ -18,6 +19,7 @@ export type Migration = {
 };
 
 type Pt = [number, number, number]; // lon, lat, year
+const xy = (p: Pt): [number, number] => [p[0], p[1]];
 
 const RAD = Math.PI / 180;
 
@@ -83,35 +85,48 @@ export function routeProgress(pts: Pt[], year: number): { line: Pt[]; head: Pt |
   return { line, head: pts[pts.length - 1] };
 }
 
-const densified = new Map<string, Pt[][]>();
-function densePaths(m: Migration) {
-  let d = densified.get(m.id);
+type Leg = { pts: Pt[]; line: [number, number][] };
+
+/** Densified legs and their full lines, computed once per migration. */
+const legsById = new Map<string, Leg[]>();
+function legs(m: Migration): Leg[] {
+  let d = legsById.get(m.id);
   if (!d) {
-    d = m.paths.map((p) => densify(p as Pt[]));
-    densified.set(m.id, d);
+    d = m.paths.map((p) => {
+      const pts = densify(p as Pt[]);
+      return { pts, line: pts.map(xy) };
+    });
+    legsById.set(m.id, d);
   }
   return d;
+}
+
+/** [west, south, east, north] around all of a migration's waypoints. */
+export function migrationBBox(m: Migration): [number, number, number, number] {
+  const pts = m.paths.flat();
+  const lons = pts.map((p) => p[0]);
+  const lats = pts.map((p) => p[1]);
+  return [Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)];
 }
 
 export function activeMigrations(all: Migration[], year: number) {
   return all.filter((m) => year >= m.fromYear && year <= m.toYear);
 }
 
-const xy = (p: Pt) => [p[0], p[1]];
 
 /** GeoJSON for the migrations layer at `year`. */
-export function migrationGeoJSON(all: Migration[], year: number) {
-  const features: any[] = [];
+export function migrationGeoJSON(all: Migration[], year: number): FeatureCollection {
+  const features: Feature[] = [];
   for (const m of activeMigrations(all, year)) {
     const props = { id: m.id, name: m.name, kind: m.kind, style: m.style };
     let labelled = false; // name the first leg still under way
-    densePaths(m).forEach((pts) => {
+    legs(m).forEach(({ pts, line: full }) => {
       if (m.style === 'flow') {
         if (year < pts[0][2]) return;
-        features.push({ type: 'Feature', properties: { ...props, part: 'flow' }, geometry: { type: 'LineString', coordinates: pts.map(xy) } });
+        features.push({ type: 'Feature', properties: { ...props, part: 'flow' }, geometry: { type: 'LineString', coordinates: full } });
         return;
       }
-      features.push({ type: 'Feature', properties: { ...props, part: 'plan' }, geometry: { type: 'LineString', coordinates: pts.map(xy) } });
+      features.push({ type: 'Feature', properties: { ...props, part: 'plan' }, geometry: { type: 'LineString', coordinates: full } });
       const { line, head } = routeProgress(pts, year);
       if (line.length >= 2) {
         features.push({ type: 'Feature', properties: { ...props, part: 'done' }, geometry: { type: 'LineString', coordinates: line.map(xy) } });
@@ -128,11 +143,11 @@ export function migrationGeoJSON(all: Migration[], year: number) {
 }
 
 /** Moving particles along flow arcs; `phase` in [0,1). */
-export function flowParticles(all: Migration[], year: number, phase: number) {
-  const features: any[] = [];
+export function flowParticles(all: Migration[], year: number, phase: number): FeatureCollection {
+  const features: Feature[] = [];
   for (const m of activeMigrations(all, year)) {
     if (m.style !== 'flow') continue;
-    densePaths(m).forEach((pts) => {
+    legs(m).forEach(({ pts }) => {
       if (year < pts[0][2] || pts.length < 2) return;
       for (const offset of [0, 0.5]) {
         const f = ((phase + offset) % 1) * (pts.length - 1);

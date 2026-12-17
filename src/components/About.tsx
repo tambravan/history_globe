@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-
-type Settings = { writer: 'cli' | 'api' | 'wikipedia'; hasKey: boolean; keyFromEnv: boolean };
+import type { Settings } from '../../shared/types.ts';
+import { errorMessage } from '../../shared/format.ts';
 
 /** Who writes entries, and a field for the user's own Claude API key. */
 function EntryWriter() {
@@ -25,7 +25,7 @@ function EntryWriter() {
       setSettings(body);
       setKey('');
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -91,6 +91,18 @@ export default function About({ onClose }: { onClose: () => void }) {
             (public domain) and shows today’s coastlines and rivers.
           </li>
         </ul>
+        <h3>Population</h3>
+        <p>
+          State populations are modelled estimates. They add up the{' '}
+          <a href="https://doi.org/10.24416/UU01-AEZZIT" target="_blank" rel="noreferrer">HYDE 3.3</a>{' '}
+          population grid (Klein Goldewijk et al., Utrecht University, CC BY 4.0) inside each state’s Cliopatria borders.
+          HYDE spreads regional estimates across land according to land use. Its figures are given every thousand years
+          before 0 CE, every century until 1700 and more often after that, and the years in between are interpolated. Read
+          them as rough orders of magnitude, especially for ancient states. City sizes come from{' '}
+          <a href="https://doi.org/10.1038/sdata.2016.34" target="_blank" rel="noreferrer">Reba, Reitsma &amp; Seto (2016)</a>,
+          which geocodes Tertius Chandler’s and George Modelski’s historical city censuses. A city’s size is shown only within
+          two centuries of a recorded figure.
+        </p>
         <h3>Migrations</h3>
         <p>
           The movement paths are hand-curated, simplified sketches. Each one is marked with how strong its evidence is and

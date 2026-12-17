@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useStore, type Entity } from '../store.ts';
-import { formatRange } from '../lib/year.ts';
+import { formatRange, formatYear } from '../lib/year.ts';
+import { citiesOf, formatPop, statePop } from '../lib/population.ts';
 import { layout, useEntityContent, type Citation, type Meta } from '../lib/content.ts';
 
 const PRECISION = ['', 'approximate', 'moderately precise', 'legally determined'];
@@ -55,6 +56,7 @@ function EntityView({ entity, trail }: { entity: Entity; trail: Entity[] }) {
         )}
 
         <MapProvenance entity={entity} />
+        {entity.kind === 'polity' && <PopulationSection name={entity.name} />}
 
         {entity.migration && <MigrationCard entity={entity} />}
 
@@ -124,6 +126,53 @@ function MapProvenance({ entity }: { entity: Entity }) {
       {entity.src && <span>Borders: {entity.src}</span>}
       {entity.precision ? <span>Border precision: {PRECISION[entity.precision]}</span> : null}
       <span className="muted">Historical borders are scholarly reconstructions, and many were fuzzy or contested at the time.</span>
+    </div>
+  );
+}
+
+/** Estimated population in the slider's year, and the state's largest cities then. */
+function PopulationSection({ name }: { name: string }) {
+  const year = useStore((s) => s.year);
+  const population = useStore((s) => s.population);
+  const cities = useStore((s) => s.cities);
+  const { open, requestFly } = useStore.getState();
+  const entry = useMemo(() => population.find((e) => e.name === name), [population, name]);
+  const top = useMemo(() => citiesOf(cities, name, year), [cities, name, year]);
+  if (!entry) return null;
+  const pop = statePop(entry, year);
+
+  return (
+    <div className="population-section">
+      <div className="pop-head">
+        <span className="card-title">Population in {formatYear(year)}</span>
+        {pop > 0
+          ? <span className="pop-total">{formatPop(pop)} <span className="muted small">est.</span></span>
+          : <span className="muted small">Not on the map in {formatYear(year)}</span>}
+      </div>
+      {top.length > 0 && (
+        <>
+          <div className="card-title">Major cities</div>
+          <ol className="city-list">
+            {top.map(({ city, pop }) => (
+              <li key={city.name}>
+                <button
+                  className="link"
+                  onClick={() => {
+                    requestFly([city.lon - 1.5, city.lat - 1.5, city.lon + 1.5, city.lat + 1.5]);
+                    open({ kind: 'article', name: city.name, wikipedia: city.name }, { push: true });
+                  }}
+                >
+                  {city.name}
+                </button>
+                <span className="muted">{formatPop(pop)}</span>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+      <div className="muted small">
+        State total: HYDE 3.3 within the mapped borders.{top.length > 0 && ' City sizes: Chandler and Modelski, via Reba et al. (2016).'}
+      </div>
     </div>
   );
 }
