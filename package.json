@@ -1,7 +1,7 @@
 {
   "name": "history-globe",
   "productName": "History Globe",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "An interactive globe of historical borders, peoples and migrations, with cited entries.",
   "author": "tambravan",
   "main": "build/electron/main.cjs",
