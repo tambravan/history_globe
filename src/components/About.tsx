@@ -98,10 +98,16 @@ export default function About({ onClose }: { onClose: () => void }) {
           population grid (Klein Goldewijk et al., Utrecht University, CC BY 4.0) inside each state’s Cliopatria borders.
           HYDE spreads regional estimates across land according to land use. Its figures are given every thousand years
           before 0 CE, every century until 1700 and more often after that, and the years in between are interpolated. Read
-          them as rough orders of magnitude, especially for ancient states. City sizes come from{' '}
+          them as rough orders of magnitude, especially for ancient states. Land under military occupation isn’t counted
+          for the occupier, and where two states’ borders overlap, the land counts for the smaller one.
+        </p>
+        <p>
+          City sizes before 1950 come from{' '}
           <a href="https://doi.org/10.1038/sdata.2016.34" target="_blank" rel="noreferrer">Reba, Reitsma &amp; Seto (2016)</a>,
-          which geocodes Tertius Chandler’s and George Modelski’s historical city censuses. A city’s size is shown only within
-          two centuries of a recorded figure.
+          which geocodes Tertius Chandler’s and George Modelski’s historical city estimates. From 1950 they come only from the
+          UN’s <a href="https://population.un.org/wup/" target="_blank" rel="noreferrer">World Urbanization Prospects 2018</a>{' '}
+          (CC BY 3.0 IGO), which measures urban agglomerations, so modern figures are for whole metropolitan areas. Figures
+          after 2018 are UN projections. A city has no size before its first record.
         </p>
         <h3>Migrations</h3>
         <p>

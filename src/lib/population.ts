@@ -34,19 +34,25 @@ export function topStates(entries: PopulationEntry[], year: number, n = 10): Arr
 
 /** City sizes are interpolated across gaps between records up to this long. */
 const CITY_GAP = 400;
-/** Past a city's first or last record, or across a longer gap, its nearest size is carried this far. */
-const CITY_HOLD = 50;
+/** After a city's last record, or across a longer gap, its last size is carried this far. */
+export const CITY_HOLD = 50;
+/** From this year, city sizes come only from the UN's World Urbanization Prospects (see docs/DATA.md). */
+export const MODERN_CITIES = 1950;
 
-/** A city's size in `year`, or null if no record is close enough to tell. */
+/** A city's size in `year`, or null if its records can't tell. */
 export function cityPop(city: City, year: number): number | null {
   const { pops } = city;
+  if (!pops.length) return null;
+  // Older estimates aren't carried into the period the UN series covers.
+  if (year >= MODERN_CITIES && pops[pops.length - 1][0] < MODERN_CITIES) return null;
   const i = pops.findIndex(([y]) => y >= year);
+  // Before its first record a city hadn't yet reached the sources' size threshold.
+  if (i === 0) return pops[0][0] === year ? pops[0][1] : null;
+  const prev = pops[(i < 0 ? pops.length : i) - 1];
   const next = i < 0 ? undefined : pops[i];
-  const prev = i < 0 ? pops[pops.length - 1] : pops[i - 1];
   if (next?.[0] === year) return next[1];
-  if (prev && next && next[0] - prev[0] <= CITY_GAP) return popAt([prev, next], year);
-  const near = [prev, next].filter((r) => r && Math.abs(r[0] - year) <= CITY_HOLD)[0];
-  return near ? near[1] : null;
+  if (next && next[0] - prev[0] <= CITY_GAP) return popAt([prev, next], year);
+  return year - prev[0] <= CITY_HOLD ? prev[1] : null;
 }
 
 /** The largest cities of known size inside state `name` in `year`. */

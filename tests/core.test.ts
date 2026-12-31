@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { eraLabel, formatYear, parseYear, posToYear, stepYear, yearFilter, yearToPos, MIN_YEAR, MAX_YEAR, SLIDER_MAX } from '../src/lib/year.ts';
-import { snapshotRanges, snapshotYear, colorFor, nameKey, rasterize, pointInGeometry, parseAscGrid, parseCsv, cityColumnYear, hydeYear } from '../data-pipeline/lib.ts';
+import { snapshotRanges, snapshotYear, colorFor, nameKey, rasterize, pointInGeometry, parseAscGrid, parseCsv, cityColumnYear, hydeYear, assignRulers } from '../data-pipeline/lib.ts';
 import { popAt, topStates, citiesOf, cityPop, formatPop } from '../src/lib/population.ts';
 import type { City, PopulationEntry } from '../shared/types.ts';
 import { densify, routeProgress, migrationGeoJSON, type Migration } from '../src/lib/migrations.ts';
@@ -195,6 +195,18 @@ describe('population grid', () => {
   });
 });
 
+describe('assignRulers', () => {
+  it('gives overlapping years to the smaller state and joins consecutive years', () => {
+    const shapes = [
+      { from: 1900, to: 1949, name: 'Empire', area: 100 },
+      { from: 1950, to: 2000, name: 'Empire', area: 100 },
+      { from: 1960, to: 1970, name: 'Local', area: 5 },
+    ];
+    expect(assignRulers(shapes)).toEqual([[1900, 1959, 'Empire'], [1960, 1970, 'Local'], [1971, 2000, 'Empire']]);
+    expect(assignRulers(shapes, [1965, 1980])).toEqual([[1965, 1970, 'Local'], [1971, 1980, 'Empire']]);
+  });
+});
+
 describe('population ranking', () => {
   const entry = (name: string, spans: PopulationEntry['spans']): PopulationEntry =>
     ({ name, wikipedia: '', wikidata: '', from: Math.min(...spans.map((s) => s[0])), to: Math.max(...spans.map((s) => s[1])), bbox: [0, 0, 1, 1], spans });
@@ -229,6 +241,14 @@ describe('population ranking', () => {
     expect(cityPop(c, 1900)).toBeNull();
     expect(cityPop(c, 2000)).toBe(846000);
     expect(cityPop(c, 2100)).toBeNull();
+  });
+  it('gives no size before a city\'s first record, or from 1950 without a modern figure', () => {
+    const c: City = { name: 'C', lon: 0, lat: 0, pops: [[1925, 300000], [1950, 2000000]], rulers: [] };
+    expect(cityPop(c, 1900)).toBeNull();
+    expect(cityPop(c, 1940)).toBeGreaterThan(300000);
+    const old: City = { name: 'O', lon: 0, lat: 0, pops: [[1925, 300000]], rulers: [] };
+    expect(cityPop(old, 1949)).toBe(300000);
+    expect(cityPop(old, 1950)).toBeNull();
   });
   it('formats populations compactly', () => {
     expect(formatPop(1_234_000_000)).toBe('1.23B');

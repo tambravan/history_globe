@@ -210,3 +210,34 @@ export function cityColumnYear(col: string): number | null {
   if (!era) return null;
   return era === 'BC' ? -Number(year) : Number(year);
 }
+
+/**
+ * The state a place belonged to, year by year, from the shapes containing it. Where shapes
+ * overlap in a year, the smallest (most local) state wins. Consecutive years are joined into
+ * [from, to, state] spans, optionally clipped to `range`.
+ */
+export function assignRulers(
+  shapes: Array<{ from: number; to: number; name: string; area: number }>,
+  range: [number, number] = [-Infinity, Infinity],
+): Array<[number, number, string]> {
+  const live = shapes.filter((s) => s.from <= range[1] && range[0] <= s.to);
+  const cuts = [...new Set(live.flatMap((s) => [Math.max(s.from, range[0]), Math.min(s.to, range[1]) + 1]))].sort((a, b) => a - b);
+  const out: Array<[number, number, string]> = [];
+  for (let k = 0; k + 1 < cuts.length; k++) {
+    const a = cuts[k], b = cuts[k + 1] - 1;
+    let best: (typeof live)[number] | undefined;
+    for (const s of live) if (s.from <= a && b <= s.to && (!best || s.area < best.area)) best = s;
+    if (!best) continue;
+    const last = out.at(-1);
+    if (last && last[2] === best.name && last[1] + 1 === a) last[1] = b;
+    else out.push([a, b, best.name]);
+  }
+  return out;
+}
+
+/** Great-circle distance in km. */
+export function distanceKm(lon1: number, lat1: number, lon2: number, lat2: number): number {
+  const r = Math.PI / 180;
+  const a = Math.sin(((lat2 - lat1) * r) / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(((lon2 - lon1) * r) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(a));
+}

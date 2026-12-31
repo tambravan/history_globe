@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useStore, type Entity } from '../store.ts';
 import { formatRange, formatYear } from '../lib/year.ts';
-import { citiesOf, formatPop, statePop } from '../lib/population.ts';
+import { MODERN_CITIES, citiesOf, formatPop, statePop } from '../lib/population.ts';
 import { layout, useEntityContent, type Citation, type Meta } from '../lib/content.ts';
 
 const PRECISION = ['', 'approximate', 'moderately precise', 'legally determined'];
@@ -171,7 +171,7 @@ function PopulationSection({ name }: { name: string }) {
         </>
       )}
       <div className="muted small">
-        State total: HYDE 3.3 within the mapped borders.{top.length > 0 && ' City sizes: Chandler and Modelski, via Reba et al. (2016).'}
+        State total: HYDE 3.3 within the mapped borders.{top.length > 0 && ` City sizes: ${year < MODERN_CITIES ? 'Chandler and Modelski, via Reba et al. (2016)' : 'UN World Urbanization Prospects 2018 (metropolitan areas)'}.`}
       </div>
     </div>
   );
